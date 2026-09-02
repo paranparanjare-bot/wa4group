@@ -1,0 +1,158 @@
+[2026-09-01T00:00:21.447Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-01T00:01:35.334Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":false,"body":"selamat pagi"}
+[2026-09-01T00:01:35.352Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-01T00:22:18.188Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T00:22:18.223Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T00:22:18.227Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T00:22:18.272Z] [INFO] [admin] Running
+[2026-09-01T00:42:58.297Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T00:42:58.325Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T00:42:58.326Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T00:42:58.363Z] [INFO] [admin] Running
+[2026-09-01T00:48:13.388Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T00:48:13.409Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T00:48:13.410Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T00:48:13.437Z] [INFO] [admin] Running
+[2026-09-01T01:01:33.525Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-01T01:35:34.131Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T01:35:34.155Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T01:35:34.156Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T01:35:34.186Z] [INFO] [admin] Running
+[2026-09-01T03:05:16.449Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:06:17.867Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:06:38.226Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:06:58.346Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:07:18.446Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:07:45.401Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T03:07:45.436Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T03:07:45.439Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T03:07:45.485Z] [INFO] [admin] Running
+[2026-09-01T03:19:55.661Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:20:56.721Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:21:16.921Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:21:37.378Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T03:21:47.624Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T03:21:47.670Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T03:21:47.673Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T03:21:47.718Z] [INFO] [admin] Running
+[2026-09-01T04:48:31.252Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:49:33.186Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:49:53.424Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:50:13.830Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:50:33.931Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:50:54.062Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:51:14.703Z] [WARN] [wa-handler] Disconnected (408), reconnecting...
+[2026-09-01T04:51:18.852Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:52:19.228Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:52:39.416Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:52:59.720Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:53:20.092Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:53:40.345Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:54:00.659Z] [WARN] [wa-handler] Disconnected (408), reconnecting...
+[2026-09-01T04:54:05.328Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:55:05.586Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T04:55:25.123Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T04:55:25.154Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T04:55:25.155Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T04:55:25.195Z] [INFO] [admin] Running
+[2026-09-01T05:09:13.333Z] [INFO] [wa-handler] startWA called
+[2026-09-01T05:09:15.110Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:10:15.994Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:10:36.203Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:10:56.321Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:11:16.478Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:11:36.612Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:11:56.717Z] [WARN] [wa-handler] Disconnected (408), reconnecting...
+[2026-09-01T05:11:59.719Z] [INFO] [wa-handler] startWA called
+[2026-09-01T05:12:00.749Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:13:01.996Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:13:22.465Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:13:42.569Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:14:02.673Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:14:22.808Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:14:43.296Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T05:14:43.317Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T05:14:43.318Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T05:14:43.353Z] [INFO] [admin] Running
+[2026-09-01T05:17:19.231Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:18:20.125Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:18:40.656Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:19:00.828Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:19:20.928Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:19:41.052Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:20:01.607Z] [WARN] [wa-handler] Disconnected (408), reconnecting...
+[2026-09-01T05:20:05.721Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:21:06.022Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:21:26.128Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:21:46.227Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:22:06.454Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:22:26.538Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:22:46.671Z] [WARN] [wa-handler] Disconnected (408), reconnecting...
+[2026-09-01T05:22:50.749Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:23:50.843Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:24:11.027Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:24:31.109Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:24:51.194Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:25:11.326Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:25:31.421Z] [WARN] [wa-handler] Disconnected (408), reconnecting...
+[2026-09-01T05:25:35.648Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:26:35.790Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:26:55.909Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:27:16.000Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:27:36.188Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:27:56.518Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:28:16.670Z] [WARN] [wa-handler] Disconnected (408), reconnecting...
+[2026-09-01T05:28:21.061Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:29:21.291Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:29:41.392Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:30:01.739Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:30:22.047Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:30:42.127Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:31:02.415Z] [WARN] [wa-handler] Disconnected (408), reconnecting...
+[2026-09-01T05:31:06.596Z] [INFO] [wa-handler] QR Code received, scan with WhatsApp
+[2026-09-01T05:32:04.693Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T05:32:04.757Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T05:32:04.758Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T05:32:04.855Z] [INFO] [admin] Running
+[2026-09-01T05:47:33.482Z] [INFO] [admin] Reset OTP sent
+[2026-09-01T05:47:49.629Z] [INFO] [admin] Session reset via OTP
+[2026-09-01T05:48:02.433Z] [INFO] [wa-handler] QR Code received
+[2026-09-01T05:48:03.733Z] [INFO] [wa-handler] QR PNG saved to public/qr-tmp.png
+[2026-09-01T05:48:40.268Z] [WARN] [wa-handler] Disconnected (515), reconnecting...
+[2026-09-01T05:48:45.489Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-01T05:50:01.217Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":false,"body":"selamat siang"}
+[2026-09-01T05:50:12.909Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-01T05:50:46.637Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":false,"body":"harga dan apa saja macamnya"}
+[2026-09-01T05:50:50.596Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-01T07:20:41.846Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"selamat sore"}
+[2026-09-01T07:20:54.272Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-01T07:21:16.494Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"cara masak bagaimana"}
+[2026-09-01T07:21:22.178Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-01T07:22:34.944Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"harganya berapa"}
+[2026-09-01T07:22:35.104Z] [ERROR] [ai-service] No choices in response {"error":{"message":"No active credentials for provider: google"}}
+[2026-09-01T07:22:35.494Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-01T07:23:32.575Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"maksudnya harga per sachet berapa"}
+[2026-09-01T07:23:34.343Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-01T07:23:53.169Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"bisa buat masakan apa saja"}
+[2026-09-01T07:23:55.118Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-01T07:25:04.099Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"pengiriman dari mana"}
+[2026-09-01T07:25:15.350Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-01T07:25:27.230Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"bisa dikirim kemana saja"}
+[2026-09-01T07:25:39.593Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-01T07:28:26.830Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":false,"body":"terimakasih infonya"}
+[2026-09-01T07:28:40.471Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-01T07:41:07.674Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-01T07:41:07.704Z] [INFO] [telegram] Telegram control panel started
+[2026-09-01T07:41:07.705Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-01T07:41:07.746Z] [INFO] [admin] Running
+[2026-09-01T07:49:04.965Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-01T11:30:09.382Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-01T11:30:13.901Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-01T21:20:53.505Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-01T21:20:57.999Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-01T21:42:27.477Z] [WARN] [wa-handler] Disconnected (503), reconnecting...
+[2026-09-01T21:42:32.328Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-01T22:50:51.050Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-01T22:50:55.831Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-01T23:49:34.216Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-01T23:49:38.933Z] [INFO] [wa-handler] WhatsApp connected!

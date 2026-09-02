@@ -1,0 +1,30 @@
+[2026-09-02T00:31:53.512Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-02T00:31:57.925Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T01:25:41.920Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-02T01:25:46.832Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T05:01:03.332Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-02T05:01:08.249Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T05:59:23.395Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-02T05:59:27.851Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T07:58:27.353Z] [WARN] [wa-handler] Disconnected (503), reconnecting...
+[2026-09-02T07:58:32.181Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T09:09:05.662Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T09:09:05.683Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T09:09:05.684Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T09:09:05.714Z] [INFO] [admin] Running
+[2026-09-02T09:22:19.410Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T09:22:19.473Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T09:22:19.477Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T09:22:19.560Z] [INFO] [admin] Running
+[2026-09-02T09:33:35.206Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T09:33:35.240Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T09:33:35.243Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T09:33:35.289Z] [INFO] [admin] Running
+[2026-09-02T09:46:15.349Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T09:46:15.384Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T09:46:15.386Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T09:46:15.428Z] [INFO] [admin] Running
+[2026-09-02T10:03:48.981Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T10:03:49.014Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T10:03:49.017Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T10:03:49.062Z] [INFO] [admin] Running

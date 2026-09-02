@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/sessions/
+data/knowledge/
+logs/
+public/qr-tmp.png
+.DS_Store
+a.txt
+b.txt
+c.txt
+cleanup.js
