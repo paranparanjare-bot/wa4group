@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { log } = require('./utils');
-const { verifyLogin, changePassword } = require('./auth-handler');
+const { verifyLogin, changePasswordWithVerification } = require('./auth-handler');
 const { getWAStatus, getLastQR } = require('./telegram-handler');
 const app = express();
 const port = Number(process.env.ADMIN_PORT || 3001);
@@ -106,8 +106,13 @@ app.post('/admin/kb/save', (req, res) => {
 
 app.post('/admin/auth/change-password', async (req, res) => {
   if (!req.session.isAdmin) return res.status(401).json({ message: 'Login dulu' });
-  changePassword(req.session.username, req.body.newPassword);
-  res.json({ message: 'Password diganti' });
+  const currentPassword = String(req.body?.currentPassword || '');
+  const newPassword = String(req.body?.newPassword || '');
+  if (!currentPassword || !newPassword) return res.status(400).json({ success: false, message: 'Password lama dan baru wajib diisi.' });
+  if (newPassword.length < 8) return res.status(400).json({ success: false, message: 'Password baru minimal 8 karakter.' });
+  const changed = changePasswordWithVerification(req.session.username, currentPassword, newPassword);
+  if (!changed) return res.status(400).json({ success: false, message: 'Password lama salah.' });
+  res.json({ success: true, message: 'Password berhasil diganti.' });
 });
 
 app.post('/admin/start', async (req, res) => {
@@ -164,6 +169,27 @@ app.post('/admin/broadcast-save', (req, res) => {
   if (!req.session.isAdmin) return res.json({ success: false, message: 'Unauthorized' });
   saveConfig(req.body);
   res.json({ success: true, message: 'Data tersimpan' });
+});
+
+app.post('/api/manual-send', async (req, res) => {
+  if (!req.session.isAdmin) return res.status(401).json({ success: false, message: 'Unauthorized' });
+  const text = String(req.body?.text || '').trim();
+  const targets = Array.isArray(req.body?.targets) ? req.body.targets
+    .map(target => String(target).trim())
+    .filter(target => target.endsWith('@g.us') || target.endsWith('@s.whatsapp.net')) : [];
+  if (!text) return res.status(400).json({ success: false, message: 'Pesan wajib diisi.' });
+  if (!targets.length) return res.status(400).json({ success: false, message: 'Pilih minimal satu target.' });
+  try {
+    const results = await sendToTargets([...new Set(targets)], text);
+    const failed = results.filter(result => !result.success);
+    res.status(failed.length ? 207 : 200).json({
+      success: failed.length === 0,
+      message: failed.length ? `${failed.length} target gagal dikirimi pesan.` : 'Pesan berhasil dikirim.',
+      results
+    });
+  } catch (e) {
+    res.status(503).json({ success: false, message: e.message });
+  }
 });
 
 app.post('/api/external-broadcast', async (req, res) => {
@@ -265,7 +291,7 @@ app.get('/api/status', (req, res) => {
   
   const licState = readLicenseState();
   res.json({
-    status: isConnected ? 'connected' : 'disconnected',
+    status: isConnected ? 'connected' : (rawStatus === 'starting' ? 'starting' : 'disconnected'),
     aiUrl: ai.aiUrl,
     apiKey: ai.apiKey,
     model: ai.model,

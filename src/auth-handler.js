@@ -16,7 +16,9 @@ function hashPassword(password) {
 
 function verifyPassword(password, hash) {
   const computeHash = hashPassword(password);
-  return crypto.timingSafeEqual(Buffer.from(computeHash), Buffer.from(hash));
+  const storedHash = Buffer.from(String(hash || ''), 'hex');
+  const computedHash = Buffer.from(computeHash, 'hex');
+  return storedHash.length === computedHash.length && crypto.timingSafeEqual(computedHash, storedHash);
 }
 
 function ensureAuthFile() {
@@ -47,4 +49,14 @@ function changePassword(username, newPassword) {
   fs.writeFileSync(AUTH_FILE, JSON.stringify(auth, null, 2), 'utf-8');
 }
 
-module.exports = { verifyLogin, changePassword, hashPassword, ensureAuthFile };
+function changePasswordWithVerification(username, currentPassword, newPassword) {
+  ensureAuthFile();
+  const auth = JSON.parse(fs.readFileSync(AUTH_FILE, 'utf-8'));
+  const storedHash = auth.users?.[username];
+  if (!storedHash || !verifyPassword(currentPassword, storedHash)) return false;
+  auth.users[username] = hashPassword(newPassword);
+  fs.writeFileSync(AUTH_FILE, JSON.stringify(auth, null, 2), 'utf-8');
+  return true;
+}
+
+module.exports = { verifyLogin, changePassword, changePasswordWithVerification, hashPassword, ensureAuthFile };

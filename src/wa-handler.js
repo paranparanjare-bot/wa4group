@@ -19,6 +19,8 @@ async function startWA() {
 
   isConnecting = true;
   isStoppedManual = false;
+  setWAStatus('starting');
+  log('info', 'wa-handler', 'Starting WhatsApp connection...');
   const { state, saveCreds } = await useMultiFileAuthState(SESSION_DIR);
 
   sock = makeWASocket({
@@ -36,10 +38,12 @@ async function startWA() {
         const QRCode = require('qrcode');
         const qrPath = path.join(DATA_DIR, '..', 'public', 'qr-tmp.png');
         await QRCode.toFile(qrPath, qr, { width: 300, margin: 2 });
+        log('info', 'wa-handler', 'WhatsApp QR code generated');
       } catch (e) {}
     }
     if (connection === 'close') {
       isConnecting = false;
+      setWAStatus('disconnected');
       const reason = lastDisconnect?.error?.output?.statusCode;
       log('warn', 'wa-handler', `Disconnected (${reason}), reconnecting...`);
       if (reason !== DisconnectReason.loggedOut && !isStoppedManual) {

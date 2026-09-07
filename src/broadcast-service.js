@@ -24,14 +24,18 @@ async function sendToTargets(targets, text) {
     const { getSock } = require('./wa-handler');
     const sock = getSock();
     if (!sock) throw new Error('WhatsApp belum terhubung.');
+    const results = [];
     for (const t of targets) {
         try {
             await sock.sendMessage(t, { text });
             log('info', 'broadcast', 'Sent to ' + t);
+            results.push({ target: t, success: true });
         } catch (e) {
             log('error', 'broadcast', 'Failed to ' + t + ': ' + e.message);
+            results.push({ target: t, success: false, error: e.message });
         }
     }
+    return results;
 }
 
 // Handler ambil berita dari news-bank.json berdasarkan perintah berita:kategori:jumlah

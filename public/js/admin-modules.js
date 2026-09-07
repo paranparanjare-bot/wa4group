@@ -33,6 +33,29 @@ function renderGroupSelectors() {
     }
 }
 
+async function sendManual() {
+    const text = document.getElementById('manualText').value.trim();
+    const targets = Array.from(document.querySelectorAll('input[name="manualGroups"]:checked')).map(input => input.value);
+    const resultBox = document.getElementById('manualResult');
+    if (!text || targets.length === 0) {
+        if (resultBox) resultBox.innerText = 'Isi pesan dan pilih minimal satu target.';
+        return;
+    }
+    if (resultBox) resultBox.innerText = 'Mengirim...';
+    try {
+        const response = await fetch('/api/manual-send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text, targets })
+        });
+        const result = await response.json();
+        if (result.success) document.getElementById('manualText').value = '';
+        if (resultBox) resultBox.innerText = result.message || 'Selesai.';
+    } catch (error) {
+        if (resultBox) resultBox.innerText = 'Gagal mengirim: ' + error.message;
+    }
+}
+
 function renderCronList() {
     const list = document.getElementById('cronList');
     if(!list) return;
@@ -131,6 +154,24 @@ async function saveTelegram() {
     const t = document.getElementById('tgToken').value.trim(), a = document.getElementById('tgAdminId').value.trim();
     await fetch('/admin/config/telegram', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tgToken:t, tgAdmin:a }) });
     alert('Telegram Config disimpan!');
+}
+
+async function savePwd() {
+    const currentPassword = document.getElementById('p1').value;
+    const newPassword = document.getElementById('p2').value;
+    if (!currentPassword || !newPassword) return alert('Password lama dan baru wajib diisi.');
+    if (newPassword.length < 8) return alert('Password baru minimal 8 karakter.');
+    const r = await fetch('/admin/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newPassword })
+    });
+    const result = await r.json();
+    alert(result.message || 'Selesai.');
+    if (result.success) {
+        document.getElementById('p1').value = '';
+        document.getElementById('p2').value = '';
+    }
 }
 
 async function revokeLicense() {
