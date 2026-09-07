@@ -1,5 +1,6 @@
 const express = require('express');
 const session = require('express-session');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { log } = require('./utils');
@@ -7,11 +8,19 @@ const { verifyLogin, changePassword } = require('./auth-handler');
 const { getWAStatus, getLastQR } = require('./telegram-handler');
 const app = express();
 const port = Number(process.env.ADMIN_PORT || 3001);
-const sessionSecret = process.env.ADMIN_SESSION_SECRET || 'wa-stb-admin-secret';
+const sessionSecret = process.env.ADMIN_SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const VIEWS_DIR = path.join(__dirname, '..', 'views');
 
 app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use((req, res, next) => {
+  if (req.path === '/admin' || req.path.startsWith('/admin/') || req.path.startsWith('/api/')) {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.set('Pragma', 'no-cache');
+    res.set('Expires', '0');
+  }
+  next();
+});
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(session({ secret: sessionSecret, resave: false, saveUninitialized: false, cookie: { maxAge: 7200000, httpOnly: true } }));
@@ -26,7 +35,10 @@ function readEnvAI() {
   const envPath = path.join(DATA_DIR, '..', '.env');
   if (!fs.existsSync(envPath)) return { aiUrl: '', apiKey: '', model: '' };
   const content = fs.readFileSync(envPath, 'utf8');
-  const get = (key) => { const m = content.match(new RegExp('^' + key + '=(.*)', 'm')); return m ? m[1].trim() : ''; };
+  const get = (key) => {
+    const lines = content.split(/\r?\n/).filter(line => new RegExp('^\\s*' + key + '=').test(line));
+    return lines.length ? lines[lines.length - 1].replace(new RegExp('^\\s*' + key + '='), '').trim() : '';
+  };
   return { aiUrl: get('AI_API_URL'), apiKey: get('AI_API_KEY'), model: get('AI_MODEL') };
 }
 
@@ -68,13 +80,13 @@ app.post('/admin/login-submit', (req, res) => {
   if (verifyLogin(username, password)) { 
     req.session.isAdmin = true; 
     req.session.username = username; 
-    return res.redirect('/admin'); 
+    return res.send(renderAdminHtml());
   }
   res.send('Login gagal. <a href="/admin/login">Kembali</a>');
 });
 
 app.get('/admin', (req, res) => {
-  if (!req.session.isAdmin) return res.redirect('/admin/login');
+  if (!req.session.isAdmin) return res.sendFile(path.join(VIEWS_DIR, 'login.html'));
   res.send(renderAdminHtml());
 });
 
@@ -98,7 +110,17 @@ app.post('/admin/auth/change-password', async (req, res) => {
   res.json({ message: 'Password diganti' });
 });
 
-app.post('/admin/start', (req, res) => { const { startWA } = require('./wa-handler'); startWA(); res.redirect('/admin'); });
+app.post('/admin/start', async (req, res) => {
+  const { startWA, getSock } = require('./wa-handler');
+  const { setWASockRef } = require('./telegram-handler');
+  try {
+    await startWA();
+    setWASockRef(getSock);
+  } catch (e) {
+    log('error', 'admin', 'Failed to start WhatsApp', { error: e.message });
+  }
+  res.redirect('/admin');
+});
 app.post('/admin/stop', (req, res) => { const { stopWA } = require('./wa-handler'); stopWA(); res.redirect('/admin'); });
 
 // OTP Reset Session
@@ -146,13 +168,19 @@ app.post('/admin/broadcast-save', (req, res) => {
 
 app.post('/api/external-broadcast', async (req, res) => {
   const { category, message, apiKey } = req.body;
-  // TODO: Implement simple API Key check if needed
+  const externalKey = process.env.EXTERNAL_BROADCAST_API_KEY;
+  if (!externalKey || apiKey !== externalKey) {
+    return res.status(401).json({ success: false, message: 'Invalid API key' });
+  }
   if (!message) return res.status(400).json({ success: false, message: 'Message required' });
   
   // Ambil konfigurasi target broadcast dari config/DB
   const cfg = loadConfig();
   // Asumsi: Kita broadcast ke semua grup yang diset di broadcast-config
-  const targets = cfg.groups.split(',').map(g => g.trim()).filter(Boolean);
+  const targets = String(cfg.groups || '')
+    .split(/[\r\n,]+/)
+    .map(g => g.includes('|') ? g.split('|').slice(-1)[0].trim() : g.trim())
+    .filter(g => g.endsWith('@g.us') || g.endsWith('@s.whatsapp.net'));
   
   await sendToTargets(targets, message);
   res.json({ success: true, message: 'Broadcast external berhasil' });
@@ -160,19 +188,15 @@ app.post('/api/external-broadcast', async (req, res) => {
 
 app.post('/api/config/ai', (req, res) => {
   if (!req.session.isAdmin) return res.status(401).json({ message: 'Unauthorized' });
-  const { aiUrl, apiKey, model } = req.body;
+  const aiUrl = String(req.body?.aiUrl || '').trim();
+  const apiKey = String(req.body?.apiKey || '').trim();
+  const model = String(req.body?.model || '').trim();
   const envPath = path.join(DATA_DIR, '..', '.env');
   let c = fs.existsSync(envPath) ? fs.readFileSync(envPath, 'utf8') : '';
   
   const setEnv = (k, v) => {
-    if (k === 'AI_API_KEY' && v.includes('...')) return;
-    const lines = c.split('\n');
-    const index = lines.findIndex(l => l.startsWith(k + '='));
-    if (index !== -1) {
-        lines[index] = k + '=' + v;
-    } else {
-        lines.push(k + '=' + v);
-    }
+    const lines = c.split(/\r?\n/).filter(line => !new RegExp('^\\s*' + k + '=').test(line));
+    lines.push(k + '=' + v);
     c = lines.join('\n');
   };
 
@@ -181,12 +205,16 @@ app.post('/api/config/ai', (req, res) => {
   setEnv('AI_MODEL', model);
   
   fs.writeFileSync(envPath, c.trim() + '\n');
-  res.json({ message: 'AI Config saved to .env' });
+  process.env.AI_API_URL = aiUrl;
+  process.env.AI_API_KEY = apiKey;
+  process.env.AI_MODEL = model;
+  res.json({ success: true, message: 'AI Config saved to .env', config: { aiUrl, apiKey, model } });
 });
 
 app.post('/admin/auth/activate-license', async (req, res) => {
   if (!req.session.isAdmin) return res.status(401).json({ success: false, message: 'Unauthorized' });
   const { activateLicense } = require('./license-handler');
+  if (!String(req.body?.key || '').trim()) return res.status(400).json({ success: false, message: 'Kode lisensi wajib diisi.' });
   
   // Retry logic wrapper
   const fetchWithRetry = async (fn, retries = 3, delay = 5000) => {
@@ -201,7 +229,7 @@ app.post('/admin/auth/activate-license', async (req, res) => {
 
   try {
     const result = await fetchWithRetry(() => activateLicense(req.body.key));
-    res.json(result);
+    res.status(result.success ? 200 : 400).json(result);
   } catch (e) {
     res.json({ success: false, message: 'Gagal menghubungi server lisensi (timeout). Pastikan server aktif.' });
   }
@@ -239,14 +267,16 @@ app.get('/api/status', (req, res) => {
   res.json({
     status: isConnected ? 'connected' : 'disconnected',
     aiUrl: ai.aiUrl,
-    apiKey: '***',
+    apiKey: ai.apiKey,
     model: ai.model,
     tgToken: tgTok,
     tgAdmin: tgAdm,
     license: { 
         active: getIsLicensed(), 
-        info: getIsLicensed() ? `Aktif (${licState ? licState.key : 'Bypass'})` : 'Tidak Aktif',
-        key: licState ? licState.key : ''
+        info: getIsLicensed() ? 'Aktif' : 'Tidak Aktif',
+      key: getIsLicensed() && licState ? (licState.key || '') : '',
+      expiresAt: getIsLicensed() && licState ? (licState.expiresAt || null) : null,
+      remainingDays: getIsLicensed() && licState ? (licState.remainingDays ?? null) : null
     }
   });
 });
@@ -302,5 +332,5 @@ app.post('/admin/config/telegram', (req, res) => {
   setTimeout(() => exec('npx pm2 restart wa4group --update-env', { cwd: path.join(__dirname, '..') }), 1500);
 });
 
-function startAdminServer() { app.listen(port, '0.0.0.0', () => log('info', 'admin', 'Running')); }
+function startAdminServer() { app.listen(port, () => log('info', 'admin', 'Running')); }
 module.exports = { startAdminServer };

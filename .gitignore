@@ -1,9 +1,16 @@
 node_modules/
 .env
+data/license-state.json
+data/server-id
 data/sessions/
-data/knowledge/
 logs/
+*.log
 public/qr-tmp.png
+data/media/receipts/
+data/media/qris/*
+data/news-bank.json
+data/news-history.json
+data/knowledge/knowledge-base.txt
 .DS_Store
 a.txt
 b.txt

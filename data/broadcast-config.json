@@ -1,16 +1,6 @@
 {
-  "groups": "TEST GROUP|120363427108221180@g.us\nalumni SMADA 87|6281232553750-1462221405@g.us\n",
-  "tasks": [
-    {
-      "id": "cron_1788739068287",
-      "time": "08:30",
-      "days": "1,2,3,4,5,6,0",
-      "targets": [
-        "120363427108221180@g.us"
-      ],
-      "text": "berita:nasional:2"
-    }
-  ],
-  "dmWhitelist": "178206950817860,101735225909493",
-  "aiPersona": "Kamu adalah teman yang ramah dan smart dari grup WhatsApp alumni sekolah.\nAnggota grup lansia namun masih berjiwa muda. \nTUGAS UTAMAMU:\n- Berbicara 100% layaknya manusia sungguhan (santai, hangat, sopan).\n- JANGAN PERNAH menyertakan log, error, pesan sistem, tulisan \"skipped:\", atau teks teknis ala mesin dalam jawabanmu."
+  "groups": "",
+  "tasks": [],
+  "dmWhitelist": "",
+  "aiPersona": ""
 }

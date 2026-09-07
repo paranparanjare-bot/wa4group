@@ -114,14 +114,22 @@ async function savePersona() {
 }
 
 async function saveAi() {
-    const u = document.getElementById('aiUrl').value, k = document.getElementById('aiKey').value, m = document.getElementById('aiModel').value;
-    await fetch('/api/config/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aiUrl:u, apiKey:k, model:m }) });
-    alert('AI Gateway disimpan!');
+    const u = document.getElementById('aiUrl').value.trim();
+    const k = document.getElementById('aiKey').value.trim();
+    const m = document.getElementById('aiModel').value.trim();
+    const r = await fetch('/api/config/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aiUrl:u, apiKey:k, model:m }) });
+    const result = await r.json();
+    if (result.success && result.config) {
+        document.getElementById('aiUrl').value = result.config.aiUrl;
+        document.getElementById('aiKey').value = result.config.apiKey;
+        document.getElementById('aiModel').value = result.config.model;
+    }
+    alert(result.message || 'AI Gateway disimpan!');
 }
 
 async function saveTelegram() {
     const t = document.getElementById('tgToken').value.trim(), a = document.getElementById('tgAdminId').value.trim();
-    await fetch('/admin/config/telegram', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tgToken:t, tgAdminId:a }) });
+    await fetch('/admin/config/telegram', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tgToken:t, tgAdmin:a }) });
     alert('Telegram Config disimpan!');
 }
 
@@ -130,7 +138,16 @@ async function revokeLicense() {
     const r = await fetch('/admin/auth/revoke-license', { method: 'POST' });
     const res = await r.json();
     alert(res.message);
-    location.reload();
+    if (res.success) {
+        const status = document.getElementById('licStatus');
+        if (status) { status.innerText = ''; status.style.color = '#f59e0b'; }
+        const keyInput = document.getElementById('licKeyInput');
+        if (keyInput) {
+            keyInput.value = '';
+            keyInput.dataset.edited = '';
+        }
+    }
+    await fetchStatus();
 }
 
 window.addEventListener('DOMContentLoaded', () => {

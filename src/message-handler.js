@@ -1,3 +1,28 @@
+const { findKbAnswer } = require('./utils');
+const { askAI } = require('./ai-service');
+const { getIsLicensed } = require('./license-handler');
+
+const LICENSE_MESSAGE = 'Silahkan masukkan kode lisensi di halaman admin.';
+
+async function handleMessage(sock, chatId, msg) {
+  const text = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
+  const from = msg.key.remoteJid;
+
+  if (!getIsLicensed()) {
+    await sock.sendMessage(from, { text: LICENSE_MESSAGE });
+    return;
+  }
+
+  if (!text.trim()) return;
+
+  // Exact KB answers are returned immediately; all other questions use the KB-aware AI.
+  const kbAnswer = findKbAnswer(text);
+  const answer = kbAnswer || await askAI(text);
+  await sock.sendMessage(from, { text: answer });
+}
+
+module.exports = { handleMessage };
+if (false) {
 const { log, findKbAnswer, buildBusinessMenu, hasAIConfig, getAdminContactPhone } = require('./utils');
 const { downloadMediaMessage } = require('@whiskeysockets/baileys');
 const { askAI } = require('./ai-service');
@@ -193,3 +218,4 @@ async function handleMessage(sock, chatId, msg) {
 }
 
 module.exports = { handleMessage };
+}

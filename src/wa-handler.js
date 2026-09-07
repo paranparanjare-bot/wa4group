@@ -75,7 +75,7 @@ async function startWA() {
 
       // 2. Lempar ke router yang sesuai berdasarkan request (Grup atau DM)
       if (isGroup) {
-          await routeGroup(remoteJid, name);
+          await routeGroup(sock, remoteJid, name, msg);
       } else {
           await routeDM(sock, remoteJid, msg);
       }

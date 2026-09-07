@@ -1,11 +1,12 @@
 
-require('dotenv').config({path: '/home/server/workspace/wa4group/.env'});
+require('dotenv').config();
 const { getAIConfig } = require('./src/ai-service');
 const fetch = require('node-fetch');
 
 async function test() {
     const cfg = getAIConfig();
-    const res = await fetch(`${cfg.apiUrl}/chat/completions`, {
+    const endpoint = cfg.apiUrl.replace(/\/$/, '') + (cfg.apiUrl.endsWith('/v1') ? '/chat/completions' : '/v1/chat/completions');
+    const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` },
         body: JSON.stringify({

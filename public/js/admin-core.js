@@ -3,15 +3,24 @@ let config = { groups: '', tasks: [], dmWhitelist: '' };
 
 async function fetchStatus() {
     try {
-        const r = await fetch('/api/status');
+        const r = await fetch('/api/status', { cache: 'no-store' });
         const d = await r.json();
         
         if(document.getElementById('statusDisplay')) document.getElementById('statusDisplay').innerText = d.status;
-        if(document.getElementById('licStatus')) document.getElementById('licStatus').innerText = d.license.info;
-        if(document.getElementById('licKeyInput') && !document.getElementById('licKeyInput').value) {
-            document.getElementById('licKeyInput').value = d.license.key || '';
+        if(document.getElementById('licStatus')) {
+            const licenseActive = d.license && d.license.active === true;
+            document.getElementById('licStatus').innerText = licenseActive ? 'Aktif' : '';
+            document.getElementById('licStatus').style.color = licenseActive ? '#10b981' : '#f59e0b';
+            const remaining = document.getElementById('licRemaining');
+            if (remaining) {
+                remaining.innerText = licenseActive && d.license.remainingDays !== null && d.license.remainingDays !== undefined
+                    ? '(sisa ' + d.license.remainingDays + ' hari)' : '';
+            }
         }
-        
+        const licenseInput = document.getElementById('licKeyInput');
+        if (licenseInput && document.activeElement !== licenseInput && !licenseInput.dataset.edited) {
+            licenseInput.value = d.license && d.license.active === true ? (d.license.key || '') : '';
+        }
         // Hanya inisialisasi form sekali saja di awal (first load), jangan ditimpa tiap interval!
         if (!window.__formInitialLoaded) {
             if(document.getElementById('aiUrl')) document.getElementById('aiUrl').value = d.aiUrl || '';
@@ -90,8 +99,11 @@ async function confirmReset() {
     if(d.success) location.reload();
 }
 
-setInterval(fetchStatus, 3000);
+setInterval(fetchStatus, 60000);
 fetchStatus();
+
+const licenseInput = document.getElementById('licKeyInput');
+if (licenseInput) licenseInput.addEventListener('input', () => { licenseInput.dataset.edited = 'true'; });
 
 async function activateLicense() {
     const key = document.getElementById('licKeyInput').value.trim();
@@ -104,7 +116,13 @@ async function activateLicense() {
         });
         const res = await r.json();
         alert(res.message || 'Lisensi diproses');
-        location.reload();
+        if (res.success) {
+            const status = document.getElementById('licStatus');
+            if (status) { status.innerText = 'Aktif'; status.style.color = '#10b981'; }
+            document.getElementById('licKeyInput').value = key;
+            document.getElementById('licKeyInput').dataset.edited = '';
+        }
+        await fetchStatus();
     } catch(e) {
         alert('Gagal menghubungi server aktivasi');
     }

@@ -3,7 +3,8 @@ const fetch = require('node-fetch');
 const fs = require('fs');
 function getBerita() {
     try {
-        return JSON.parse(fs.readFileSync('/home/server/workspace/rss-fetcher/daily-export.json', 'utf8'));
+    const beritaPath = process.env.NEWS_EXPORT_PATH || path.join(__dirname, '..', 'data', 'daily-export.json');
+    return JSON.parse(fs.readFileSync(beritaPath, 'utf8'));
     } catch(e) { return { Nasional: [], JawaTimur: [], Banyuwangi: [] }; }
 }
 
@@ -11,7 +12,7 @@ function getBerita() {
 // 'Gunakan data di konstanta BERITA (Nasional, JawaTimur, Banyuwangi) untuk menjawab pertanyaan user.'
 
 const path = require('path');
-const { log, searchKnowledgeBase, findKbAnswer } = require('./utils');
+const { log, readKnowledgeBase, findKbAnswer } = require('./utils');
 
 const DEFAULT_PERSONA = 'Kamu adalah sekretaris grup WhatsApp yang ramah dan pintar. Jawab semua pesan dengan santai, sopan, dan menarik.';
 
@@ -30,9 +31,12 @@ function hasAIConfig() {
 
 async function askAI(userMessage) {
   const kbAnswer = findKbAnswer(userMessage);
+  const knowledgeBase = readKnowledgeBase();
   if (!hasAIConfig()) {
     if (kbAnswer) return kbAnswer;
-    return 'Maaf, saat ini bot berjalan dalam mode KB-only. Silakan cek menu utama atau isi data usaha di admin panel.';
+    return knowledgeBase
+      ? 'Maaf, layanan AI belum dikonfigurasi. Silakan coba pertanyaan yang tersedia di knowledge base.'
+      : 'Maaf, layanan AI belum dikonfigurasi.';
   }
 
   const HARDCODED_RULES = `\n\nATURAN PENTING:
@@ -56,6 +60,9 @@ async function askAI(userMessage) {
   } catch(e) {}
   
   systemPrompt += HARDCODED_RULES;
+  systemPrompt += knowledgeBase
+    ? `\n\nKNOWLEDGE BASE USAHA (prioritas utama, gunakan sebagai sumber jawaban):\n${knowledgeBase}`
+    : '\n\nKNOWLEDGE BASE USAHA: kosong. Jawab berdasarkan kemampuan AI dan konteks percakapan.';
   // Inject data berita aktual ke prompt (AI tidak bisa baca variabel JS)
   try {
     systemPrompt += `\n\nDATA BERITA TERBARU (JSON):\n${JSON.stringify(getBerita())}`;

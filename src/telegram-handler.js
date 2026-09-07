@@ -3,10 +3,6 @@ const path = require('path');
 const fetch = global.fetch;
 const FormData = require('form-data');
 const { log, DATA_DIR, LOGS_DIR, formatCurrency } = require('./utils');
-const {
-  findTransactionByNota, setTransaction, STATES,
-  getFinalNotaMessage, getReceiptMessage, resetTransaction, getAllPending,
-} = require('./transaction-manager');
 
 
 function readEnvDirect(key) {
@@ -147,66 +143,6 @@ async function handleCommand(chatId, text) {
     return;
   }
 
-  // /ongkir BR0827-001 15000
-  let ongkirMatch = text.trim().match(/^\/ongkir([A-Z0-9]{6})\s+(\d+)/i) || text.trim().match(/^\/ongkir\s+([A-Z0-9]{6})\s+(\d+)/i);
-  if (ongkirMatch) {
-    const notaNum = ongkirMatch[1].toUpperCase();
-    const nominal = parseInt(ongkirMatch[2].replace(/\D/g, ''));
-    if (isNaN(nominal) || nominal < 0) { sendMsg(chatId, 'Nominal ongkir tidak valid'); return; }
-    const found = findTransactionByNota(notaNum);
-    if (!found) { sendMsg(chatId, 'Nota *' + notaNum + '* tidak ditemukan.'); return; }
-    setTransaction(found.chatId, STATES.AWAITING_PAYMENT, { ongkir: String(nominal) });
-    sendMsg(chatId, 'Nota *' + notaNum + '*\nOngkir: ' + formatCurrency(nominal) + '\n\nNota final dikirim ke customer.');
-    const sock = getWASock();
-    if (sock) {
-      const notaText = getFinalNotaMessage(found.chatId);
-      const qrisPath = path.join(DATA_DIR, 'media', 'qris', 'qris.jpg');
-      if (fs.existsSync(qrisPath)) {
-        const imgBuffer = fs.readFileSync(qrisPath);
-        await sock.sendMessage(found.chatId, { caption: notaText, image: imgBuffer });
-      } else {
-        await sock.sendMessage(found.chatId, { text: notaText });
-      }
-    }
-    return;
-  }
-
-  // /lunas A1B2C3
-  if (lower.startsWith('/lunas')) {
-    let notaNum = '';
-    const match = text.trim().match(/^\/lunas([A-Z0-9]{6})/i);
-    if (match) {
-      notaNum = match[1].toUpperCase();
-    } else {
-      const parts = text.trim().split(/\s+/);
-      if (parts.length >= 2) notaNum = parts[1].toUpperCase();
-    }
-
-    let found = null;
-    if (notaNum) {
-      found = findTransactionByNota(notaNum);
-    } else {
-      const all = getAllPending();
-      const paying = all.find(p => p.txn.state === STATES.AWAITING_PAYMENT);
-      if (paying) { found = paying; notaNum = paying.txn.data.notaNumber; }
-    }
-    if (!found) { sendMsg(chatId, 'Nota tidak ditemukan atau tidak ada order aktif.'); return; }
-    setTransaction(found.chatId, STATES.PAYMENT_VERIFIED);
-    sendMsg(chatId, 'Nota *' + notaNum + '* ditandai LUNAS.');
-    const sock2 = getWASock();
-    if (sock2) {
-      sock2.sendMessage(found.chatId, { text: getReceiptMessage(found.chatId) });
-    }
-    return;
-  }
-
-  if (lower === '/pending') {
-    const all = getAllPending();
-    if (all.length === 0) { sendMsg(chatId, 'Tidak ada order aktif.'); return; }
-    const lines = all.map(p => '• *' + (p.txn.data.notaNumber || '?') + '* — ' + (p.txn.data.name || '?') + ' (' + p.txn.state + ')');
-    sendMsg(chatId, '*Order Aktif (' + all.length + '):*\n' + lines.join('\n'));
-    return;
-  }
 }
 
 async function pollUpdates() {

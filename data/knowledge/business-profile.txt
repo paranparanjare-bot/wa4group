@@ -1,1 +1,2 @@
-kamu ada asisten grup whatsapp yang serba tahu
+# Profil Usaha / Komunitas
+# Isi file ini melalui panel admin sesuai kebutuhan instalasi.

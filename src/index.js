@@ -1,11 +1,11 @@
 const path = require('path');
 const fs = require('fs');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const { log, ensureDir } = require('./utils');
 const { startWA, getSock } = require('./wa-handler');
 const { cleanupOldReceipts } = require('./media-manager');
 const { startTelegramBot, setWASockRef, sendMsg } = require('./telegram-handler');
 const { startAdminServer } = require('./admin-server');
-const { checkExpiredTransactions, expireTransaction } = require('./transaction-manager');
 const DATA_DIR = path.join(__dirname, '..', 'data');
 
 const botOnlyMode = process.argv.includes('--bot-only');
@@ -30,26 +30,13 @@ async function main() {
   if (!botOnlyMode) {
     startAdminServer();
     startTelegramBot();
-    log('info', 'main', 'Admin mode ready; WhatsApp will start only from Start Bot action.');
+    log('info', 'main', 'Admin mode ready; WhatsApp can be started from the admin panel.');
     return;
   }
 
   await startWA();
   setWASockRef(getSock);
-  log('info', 'main', 'Bot initialized');
-
-  setInterval(function() {
-    const expired = checkExpiredTransactions();
-    const sock = getSock();
-    for (const chatId of expired) {
-      const txn = expireTransaction(chatId);
-      const notaNum = txn ? txn.data.notaNumber : '';
-      if (sock) {
-        sock.sendMessage(chatId, { text: 'Pesanan *' + notaNum + '* sudah melewati batas waktu pembayaran (3 jam) dan otomatis hangus.\n\nSilakan ketik *PESAN* untuk membuat pesanan baru.' });
-      }
-      sendMsg(process.env.TELEGRAM_ADMIN_ID, 'Nota *' + notaNum + '* EXPIRED (customer tidak bayar dalam 3 jam)');
-    }
-  }, 5 * 60 * 1000);
+  log('info', 'main', botOnlyMode ? 'Bot initialized' : 'Admin and WhatsApp services initialized');
 
   await sendMsg(process.env.TELEGRAM_ADMIN_ID, 'WA-STB Bot started!');
 }

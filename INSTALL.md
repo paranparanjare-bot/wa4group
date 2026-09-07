@@ -1,12 +1,12 @@
-# 📦 Panduan Instalasi & Penggunaan: WA-GROUP Bot (News & Broadcast Engine)
+# Instalasi WA4GROUP
 
-Panduan instalasi untuk menjalankan bot khusus **Grup WhatsApp (News & Broadcast)** di komputer lokal (Windows) atau server Linux.
+Bot WhatsApp universal berbasis Knowledge Base (KB), AI Gateway, dan lisensi Cloudflare Worker.
 
 ---
 
-## 🛠️ Prasyarat (Fresh Install dari Nol)
+## Prasyarat
 
-### 1. Install Node.js v18 / v20 LTS
+### 1. Install Node.js 18 atau lebih baru
 - Download dari: **https://nodejs.org/en/download**
 - Pilih versi **LTS** (Rekomendasi v18+ atau v20+).
 - Pastikan mencentang opsi **Add to PATH** saat instalasi.
@@ -24,7 +24,7 @@ Panduan instalasi untuk menjalankan bot khusus **Grup WhatsApp (News & Broadcast
 
 ---
 
-## 📥 Clone & Setup Repository
+## Clone dan Setup Repository
 
 ### 1. Clone Repository `wa4group`
 ```bash
@@ -44,32 +44,43 @@ Salin file contoh konfigurasi:
 
 ---
 
-## ⚙️ Konfigurasi `.env`
+## Konfigurasi `.env`
 
 Buka file `.env` menggunakan Notepad atau VS Code, lalu sesuaikan isinya:
 
 ```env
 ADMIN_PORT=3001
+ADMIN_SESSION_SECRET=gunakan-string-acak-yang-panjang
 AI_API_URL=
-AI_API_KEY=***
-TELEGRAM_BOT_TOKEN=token_...
-TELEGRAM_ADMIN_ID=id_anda
+AI_API_KEY=
+AI_MODEL=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_ADMIN_ID=
+EXTERNAL_BROADCAST_API_KEY=
+NEWS_EXPORT_PATH=
 ```
 
-> **Catatan Port**: Menggunakan `3001` agar tidak bentrok jika Anda menjalankan `wa4stb` di port `3000`.
+Nilai AI Gateway dan Telegram juga dapat diisi melalui panel admin. Penyimpanan AI mengganti nilai lama sehingga tidak membuat baris ENV ganda.
+Jangan commit `.env`, API key, token, session WhatsApp, log, QR, atau lisensi lokal.
 
 ---
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
-### Mode Development / Manual
+### Mode Admin/Manual
 ```bash
 npm start
 ```
 
-### Mode Production (Latar Belakang menggunakan PM2)
+Mode production menggunakan PM2:
 ```bash
 npx pm2 start src/index.js --name wa4group
+```
+
+Mode tanpa panel:
+
+```bash
+node src/index.js --bot-only
 ```
 
 ---
@@ -77,15 +88,21 @@ npx pm2 start src/index.js --name wa4group
 ## 🌐 Akses Admin Panel
 
 Buka browser Anda dan akses:
-👉 **`http://localhost:3001/admin`** *(Atau IP server Anda jika diinstal di VPS/STB)*
+👉 **`http://localhost:3001/admin/login`** *(atau IP server Anda jika diinstal di VPS/STB)*
 
 ### Alur Setup Pertama Kali:
-1. **Login Admin** (Default: `admin / admin`, lalu disarankan langsung ganti password lewat panel).
-2. **Setup AI Gateway** (Opsional, untuk fitur generator berita/ucapan otomatis).
-3. **Pengaturan Broadcast**: Masukkan daftar JID Grup target (format: `Nama Grup|id_grup@g.us`).
-4. **Tab WhatsApp**: Klik **Generate QR**, lalu scan menggunakan HP WhatsApp yang akan dijadikan bot pengirim (misal: nomor *Bagong*).
-5. **Atur Tugas Harian (Cron)**: Tambahkan jadwal otomatis dan pilih grup tujuan pengirimannya.
-6. ✅ **Selesai!** Bot akan otomatis mengirimkan pesan sesuai jadwal dan **hanya akan merespon pesan dari dalam grup** (mengabaikan pesan pribadi / DM).
+1. Login admin dengan akun awal lalu segera ganti password.
+2. Aktifkan lisensi pada panel menggunakan key berstatus standby.
+3. Isi `data/knowledge/*.txt` atau editor Knowledge Base sesuai kebutuhan.
+4. Isi AI Gateway jika ingin menjawab pertanyaan di luar KB.
+5. Isi whitelist DM dan grup/cron bila diperlukan.
+6. Tekan **Start**, lalu scan QR WhatsApp.
+7. Bot aktif: KB menjadi sumber utama, lalu AI menjadi fallback.
+
+Endpoint lisensi Worker yang digunakan:
+`https://wa-stb-license.paranparanjare.workers.dev/activate`
+
+Worker menerima `key` dan `server_id`, lalu dapat mengembalikan status, durasi, tanggal kedaluwarsa, dan sisa hari lisensi.
 
 ---
 
@@ -95,5 +112,8 @@ Buka browser Anda dan akses:
 |---|---|
 | Port 3001 sudah dipakai | Ubah `ADMIN_PORT=3081` (atau port lain) di dalam file `.env`. |
 | QR scan gagal / timeout | Hapus isi folder `data/sessions/`, *restart* bot, lalu scan ulang. |
-| Bot tetap merespon chat pribadi (DM) | Pastikan kode di `src/wa-handler.js` memuat filter pengecekan `remoteJid.endsWith('@g.us')`. |
+| Bot tidak merespons DM | Pastikan nomor pengirim tercantum di `dmWhitelist` pada konfigurasi admin. |
+| Bot tidak merespons grup | Sebut atau mention akun WhatsApp bot di dalam grup. |
+| Bot hanya meminta lisensi | Aktifkan lisensi dari panel admin dan pastikan status lisensi aktif. |
+| Lisensi ditolak | Gunakan key berstatus standby dan pastikan Worker memakai endpoint `/activate` terbaru. |
 | Error `node_modules` | Hapus folder `node_modules` dan `package-lock.json`, lalu jalankan `npm install` ulang. |
