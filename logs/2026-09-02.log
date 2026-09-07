@@ -28,3 +28,630 @@
 [2026-09-02T10:03:49.014Z] [WARN] [telegram] Telegram bot not configured
 [2026-09-02T10:03:49.017Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
 [2026-09-02T10:03:49.062Z] [INFO] [admin] Running
+[2026-09-02T16:42:47.839Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T16:42:47.897Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T16:42:47.898Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T16:42:47.930Z] [INFO] [admin] Running
+[2026-09-02T16:46:15.679Z] [INFO] [wa-handler] QR Code received
+[2026-09-02T16:46:16.354Z] [INFO] [wa-handler] QR PNG saved for wa4group
+[2026-09-02T16:46:39.930Z] [WARN] [wa-handler] Disconnected (515), reconnecting...
+[2026-09-02T16:46:46.742Z] [INFO] [wa-handler] Ignored DM from 62895428301010@s.whatsapp.net (wa4group rule: groups only)
+[2026-09-02T16:46:46.756Z] [INFO] [wa-handler] Ignored DM from 62895428301010@s.whatsapp.net (wa4group rule: groups only)
+[2026-09-02T16:46:46.933Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T16:46:47.470Z] [INFO] [wa-handler] Ignored DM from 62895428301010@s.whatsapp.net (wa4group rule: groups only)
+[2026-09-02T16:46:47.504Z] [INFO] [wa-handler] Ignored DM from 62895428301010@s.whatsapp.net (wa4group rule: groups only)
+[2026-09-02T16:46:47.524Z] [INFO] [wa-handler] Ignored DM from 62895428301010@s.whatsapp.net (wa4group rule: groups only)
+[2026-09-02T16:46:47.540Z] [INFO] [wa-handler] Ignored DM from 62895428301010@s.whatsapp.net (wa4group rule: groups only)
+[2026-09-02T16:46:49.267Z] [INFO] [wa-handler] Ignored DM from 62895428301010@s.whatsapp.net (wa4group rule: groups only)
+[2026-09-02T16:46:59.458Z] [INFO] [wa-handler] Ignored DM from 62895428301010@s.whatsapp.net (wa4group rule: groups only)
+[2026-09-02T16:48:14.830Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"120363427108221180@g.us","fromMe":false,"body":"selamat malam"}
+[2026-09-02T16:48:14.835Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 120363427108221180@g.us
+[2026-09-02T16:50:33.516Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"120363427108221180@g.us","fromMe":false,"body":"hallo"}
+[2026-09-02T16:50:33.517Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 120363427108221180@g.us
+[2026-09-02T17:01:08.323Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:01:08.345Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:01:08.346Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:01:08.378Z] [INFO] [admin] Running
+[2026-09-02T17:12:10.705Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:12:10.726Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:12:10.727Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:12:10.757Z] [INFO] [admin] Running
+[2026-09-02T17:13:00.313Z] [WARN] [wa-handler] Connection replaced: another WhatsApp session is active. Clear stale session and re-scan QR.
+[2026-09-02T17:13:00.638Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:13:26.344Z] [WARN] [wa-handler] Connection replaced: another WhatsApp session is active. Clear stale session and re-scan QR.
+[2026-09-02T17:13:26.731Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:19:06.666Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:19:06.687Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:19:06.688Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:19:06.715Z] [INFO] [admin] Running
+[2026-09-02T17:19:36.346Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:25:14.978Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:25:14.998Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:25:14.999Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:25:15.027Z] [INFO] [admin] Running
+[2026-09-02T17:25:41.289Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:25:41.309Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:25:41.310Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:25:41.338Z] [INFO] [admin] Running
+[2026-09-02T17:26:09.037Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:26:15.653Z] [WARN] [wa-handler] Connection replaced: another WhatsApp session is active. Clear stale session and re-scan QR.
+[2026-09-02T17:26:16.267Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:26:43.546Z] [WARN] [wa-handler] Connection replaced: another WhatsApp session is active. Clear stale session and re-scan QR.
+[2026-09-02T17:26:44.205Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:31:30.502Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:31:30.524Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:31:30.525Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:31:30.553Z] [INFO] [admin] Running
+[2026-09-02T17:32:22.251Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:32:22.284Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:32:22.285Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:32:22.328Z] [INFO] [admin] Running
+[2026-09-02T17:33:17.097Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:33:17.130Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:33:17.131Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:33:17.223Z] [INFO] [admin] Running
+[2026-09-02T17:34:54.254Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:35:42.356Z] [WARN] [wa-handler] Disconnected (428), reconnecting...
+[2026-09-02T17:35:46.747Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:35:55.489Z] [WARN] [wa-handler] Connection replaced: another WhatsApp session is active. Clear stale session and re-scan QR.
+[2026-09-02T17:35:55.966Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:53:49.734Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:53:49.754Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:53:49.755Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:53:49.782Z] [INFO] [admin] Running
+[2026-09-02T17:54:37.865Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T17:57:27.552Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T17:57:27.573Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T17:57:27.574Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T17:57:27.604Z] [INFO] [admin] Running
+[2026-09-02T17:59:42.379Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:03:15.844Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T18:03:15.864Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T18:03:15.865Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T18:03:15.894Z] [INFO] [admin] Running
+[2026-09-02T18:05:51.851Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:06:06.466Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"120363427108221180@g.us","fromMe":false,"body":"test chat"}
+[2026-09-02T18:06:06.776Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 120363427108221180@g.us
+[2026-09-02T18:06:06.777Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"120363427108221180@g.us","fromMe":false,"body":"cek chat"}
+[2026-09-02T18:06:07.057Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 120363427108221180@g.us
+[2026-09-02T18:06:57.154Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"120363427108221180@g.us","fromMe":false,"body":"coba test"}
+[2026-09-02T18:06:57.431Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 120363427108221180@g.us
+[2026-09-02T18:08:06.554Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"120363427108221180@g.us","fromMe":false,"body":"halo"}
+[2026-09-02T18:08:06.834Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 120363427108221180@g.us
+[2026-09-02T18:11:48.934Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"120363427108221180@g.us","fromMe":false,"body":"test"}
+[2026-09-02T18:11:49.214Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 120363427108221180@g.us
+[2026-09-02T18:16:03.583Z] [INFO] [wa-handler] Ignored DM from 178206950817860@lid (wa4group rule: groups only)
+[2026-09-02T18:24:00.567Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T18:24:00.603Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T18:24:00.604Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T18:24:00.646Z] [INFO] [admin] Running
+[2026-09-02T18:27:23.054Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T18:27:23.075Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T18:27:23.076Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T18:27:23.103Z] [INFO] [admin] Running
+[2026-09-02T18:29:07.957Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:29:40.496Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T18:29:42.377Z] [INFO] [wa-handler] Pesan grup 120363427108221180@g.us dicatat ke log (tuli).
+[2026-09-02T18:30:10.374Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":false,"body":"hallo"}
+[2026-09-02T18:30:13.798Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:30:14.472Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Sambil menunggu, apakah ada hal lain mengenai Bumbu BR Betutu seperti produk, cara memasak, atau informasi lainnya yang bisa saya bantu?"}
+[2026-09-02T18:30:26.811Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:30:27.577Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Sambil menunggu, apakah ada hal lain mengenai Bumbu BR Betutu seperti produk, cara memasak, atau informasi lainnya yang bisa saya bantu?"}
+[2026-09-02T18:30:35.450Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:30:36.265Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera.\n\nUntuk informasi lebih lanjut, silakan hubungi Owner di:\nhttps://wa.me/628980568890"}
+[2026-09-02T18:30:45.628Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:30:46.332Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera.\n\nUntuk informasi lebih lanjut, silakan hubungi Owner di:\nhttps://wa.me/628980568890"}
+[2026-09-02T18:30:49.259Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:30:49.905Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera."}
+[2026-09-02T18:30:55.778Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:30:56.455Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Selamat datang di BR Bumbu Betutu. Ada yang bisa kami bantu?\n\nMau tanya tentang produk, cara memasak, atau informasi lainnya?"}
+[2026-09-02T18:30:59.824Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:00.583Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban."}
+[2026-09-02T18:31:03.338Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:04.135Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban."}
+[2026-09-02T18:31:09.583Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:10.286Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban."}
+[2026-09-02T18:31:13.080Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:13.766Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban."}
+[2026-09-02T18:31:17.165Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:17.820Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban."}
+[2026-09-02T18:31:28.303Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:28.910Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Selamat datang di BR Bumbu Betutu. Ada yang bisa kami bantu? Mau tanya tentang produk, cara memasak, atau informasi lainnya?"}
+[2026-09-02T18:31:35.985Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:36.761Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban dari admin."}
+[2026-09-02T18:31:46.714Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:47.327Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban dari admin."}
+[2026-09-02T18:31:51.007Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:51.647Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Selamat datang di BR Bumbu Betutu. Ada yang bisa kami bantu?\n\nMau tanya tentang produk, cara memasak, atau informasi lainnya?"}
+[2026-09-02T18:31:54.712Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:31:55.343Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Sambil menunggu, apakah ada hal lain mengenai Bumbu Betutu yang bisa saya bantu?"}
+[2026-09-02T18:32:04.490Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:05.171Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Sambil menunggu, apakah ada hal lain mengenai Bumbu Betutu yang bisa saya bantu?"}
+[2026-09-02T18:32:09.555Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:10.164Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Sambil menunggu, silakan hubungi Owner untuk informasi lebih lanjut: https://wa.me/628980568890. Apakah ada hal lain mengenai Bumbu Betutu yang bisa saya bantu?"}
+[2026-09-02T18:32:13.889Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:14.595Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Silakan chat Owner melalui WhatsApp: https://wa.me/628980568890"}
+[2026-09-02T18:32:17.177Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:17.827Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Silakan menunggu sebentar ya Kak."}
+[2026-09-02T18:32:24.294Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:25.240Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Silakan menunggu jawaban dari admin ya, Kak."}
+[2026-09-02T18:32:29.902Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:30.519Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Silakan menunggu jawaban dari admin ya, Kak."}
+[2026-09-02T18:32:34.003Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:34.784Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Silakan menunggu jawaban dari admin ya, Kak."}
+[2026-09-02T18:32:40.285Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:40.949Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Maaf, informasi tidak tersedia di basis data. Silakan hubungi Owner untuk bantuan lebih lanjut:\n\nhttps://wa.me/628980568890"}
+[2026-09-02T18:32:44.601Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:45.740Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban dari kami ya Kak."}
+[2026-09-02T18:32:48.201Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:49.065Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban dari kami ya Kak."}
+[2026-09-02T18:32:54.194Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:54.909Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban dari kami ya Kak."}
+[2026-09-02T18:32:57.536Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:32:58.626Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban dari kami ya Kak."}
+[2026-09-02T18:33:04.017Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:33:04.660Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban dari kami ya Kak."}
+[2026-09-02T18:33:08.019Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:33:08.877Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":true,"body":"Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera. Mohon menunggu jawaban dari kami ya Kak."}
+[2026-09-02T18:33:49.065Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T18:33:49.097Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T18:33:49.099Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T18:33:49.140Z] [INFO] [admin] Running
+[2026-09-02T18:36:14.719Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:36:46.392Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":false,"body":"selamat malam"}
+[2026-09-02T18:36:49.570Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:40:06.349Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T18:40:06.370Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T18:40:06.371Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T18:40:06.398Z] [INFO] [admin] Running
+[2026-09-02T18:43:30.946Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T18:43:30.976Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T18:43:30.977Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T18:43:31.017Z] [INFO] [admin] Running
+[2026-09-02T18:44:32.069Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:44:52.476Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"178206950817860@lid","fromMe":false,"body":"malam"}
+[2026-09-02T18:44:55.718Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 178206950817860@lid
+[2026-09-02T18:45:32.416Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"selamat malam"}
+[2026-09-02T18:45:35.206Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-02T18:50:18.304Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T18:50:18.324Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T18:50:18.325Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T18:50:18.352Z] [INFO] [admin] Running
+[2026-09-02T18:51:49.492Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:51:49.800Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"hallo"}
+[2026-09-02T18:51:52.490Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-02T18:52:03.048Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"selamat malam"}
+[2026-09-02T18:52:05.137Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-02T18:52:47.308Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"seharusnya kamu tidak jawab DM kecuali nomor ini sudah masuk white list"}
+[2026-09-02T18:52:49.003Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-02T18:53:34.608Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"jelaskan dengan bahasa awam"}
+[2026-09-02T18:53:39.051Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-02T18:54:14.574Z] [INFO] [wa-handler] Pesan masuk diterima {"remoteJid":"101735225909493@lid","fromMe":false,"body":"kamu masih bisa jawab pertanyaan ku ?"}
+[2026-09-02T18:54:16.665Z] [INFO] [wa-handler] Pesan berhasil diproses untuk 101735225909493@lid
+[2026-09-02T18:56:16.602Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T18:56:16.624Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T18:56:16.625Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T18:56:16.654Z] [INFO] [admin] Running
+[2026-09-02T18:56:55.511Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:57:29.243Z] [INFO] [wa-handler] DM dari 101735225909493 diabaikan (tidak di whitelist). Whitelist aktif: []
+[2026-09-02T18:57:48.055Z] [INFO] [wa-handler] DM dari 178206950817860 diabaikan (tidak di whitelist). Whitelist aktif: []
+[2026-09-02T18:58:36.606Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:58:46.568Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T18:58:58.638Z] [INFO] [wa-handler] DM dari 178206950817860 diabaikan (tidak di whitelist). Whitelist aktif: ["6281365000276"]
+[2026-09-02T18:59:39.287Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:02:48.503Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:02:48.528Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:02:48.531Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:02:48.564Z] [INFO] [admin] Running
+[2026-09-02T19:03:12.897Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:03:26.271Z] [INFO] [wa-handler] DM dari 178206950817860 diabaikan (tidak di whitelist). Whitelist aktif: ["6281365000276"]
+[2026-09-02T19:03:53.112Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:25.241Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:29.038Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:33.284Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:35.835Z] [INFO] [wa-handler] DM dari 178206950817860 diabaikan (tidak di whitelist). Whitelist aktif: ["178206950817860@lid"]
+[2026-09-02T19:04:37.581Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:41.589Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:45.753Z] [INFO] [wa-handler] DM dari 178206950817860 diabaikan (tidak di whitelist). Whitelist aktif: ["178206950817860@lid"]
+[2026-09-02T19:04:45.913Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:50.523Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:54.445Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:04:58.204Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:02.309Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:06.778Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:10.637Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:14.982Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:18.659Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:22.680Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:26.710Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:30.934Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:38.158Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:42.066Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:46.527Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:50.308Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:54.542Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:05:59.221Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:02.934Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:07.310Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:11.448Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:15.120Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:19.550Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:23.374Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:27.265Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:31.608Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:35.625Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:39.727Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:43.869Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:47.580Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:51.545Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:55.729Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:06:59.489Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:00.510Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:03.446Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:05.250Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:07.439Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:09.041Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:11.737Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:13.043Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:15.970Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:17.145Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:19.786Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:21.313Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:23.695Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:25.184Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:27.541Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:29.773Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:31.891Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:33.608Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:35.923Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:37.950Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:39.863Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:42.200Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:43.914Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:46.260Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:47.865Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:50.141Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:52.062Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:54.038Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:55.968Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:58.104Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:07:59.871Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:02.350Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:04.220Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:07.001Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:07.925Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:10.791Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:11.871Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:14.540Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:15.728Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:18.732Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:19.728Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:23.243Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:23.641Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:26.939Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:27.665Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:30.988Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:32.002Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:34.965Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:36.029Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:38.965Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:39.819Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:43.065Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:44.249Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:47.020Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:48.027Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:51.943Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:56.459Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:08:59.719Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:00.648Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:04.155Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:05.019Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:07.909Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:08.731Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:12.204Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:12.971Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:15.918Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:17.529Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:20.216Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:21.408Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:24.588Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:25.445Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:28.659Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:29.781Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:32.453Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:33.874Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:36.980Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:37.705Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:40.715Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:42.055Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:45.957Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:46.796Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:49.667Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:51.003Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:53.612Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:55.197Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:58.080Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:09:59.241Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:02.677Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:03.963Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:06.407Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:07.670Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:10.836Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:11.598Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:14.494Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:15.544Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:18.719Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:19.584Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:22.419Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:23.523Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:26.414Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:27.433Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:30.415Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:31.350Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:34.580Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:35.554Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:38.482Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:39.627Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:42.428Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:43.459Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:46.661Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:47.417Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:50.471Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:51.833Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:54.384Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:55.562Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:58.646Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:10:59.696Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:03.503Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:07.799Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:11.809Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:15.970Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:20.172Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:24.125Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:28.182Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:32.628Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:37.033Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:40.172Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:41.797Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:44.229Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:45.771Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:48.437Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:49.527Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:52.605Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:53.481Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:56.500Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:11:57.702Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:00.537Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:02.233Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:04.509Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:05.928Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:08.596Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:10.305Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:12.888Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:14.367Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:16.810Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:18.262Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:20.800Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:22.239Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:24.804Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:27.087Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:29.074Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:30.798Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:12:36.981Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:12:37.002Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:12:37.003Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:12:37.031Z] [INFO] [admin] Running
+[2026-09-02T19:14:32.091Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:14:32.113Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:14:32.114Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:14:32.143Z] [INFO] [admin] Running
+[2026-09-02T19:15:08.061Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:17:52.367Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:17:52.391Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:17:52.392Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:17:52.420Z] [INFO] [admin] Running
+[2026-09-02T19:18:25.691Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:18:25.712Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:18:25.713Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:18:25.741Z] [INFO] [admin] Running
+[2026-09-02T19:18:50.779Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:20:34.392Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:20:34.806Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:20:39.462Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T19:20:40.855Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:21:40.257Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:21:40.281Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:21:40.282Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:21:40.311Z] [INFO] [admin] Running
+[2026-09-02T19:22:13.033Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:23:41.770Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:23:42.326Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:23:47.805Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:23:48.364Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:23:53.730Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:23:54.176Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:23:59.823Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:00.470Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:05.890Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:06.220Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:11.810Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:12.233Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:18.299Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:19.067Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:24.441Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:25.157Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:30.626Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:31.379Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:36.682Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:37.259Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:42.598Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:43.088Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:48.726Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:49.269Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:24:54.723Z] [WARN] [wa-handler] Disconnected (440), reconnecting...
+[2026-09-02T19:24:55.120Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:25:03.743Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:25:03.764Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:25:03.765Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:25:03.794Z] [INFO] [admin] Running
+[2026-09-02T19:25:59.488Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:25:59.509Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:25:59.510Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:25:59.539Z] [INFO] [admin] Running
+[2026-09-02T19:36:42.130Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:36:42.162Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:36:42.215Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:36:42.261Z] [INFO] [admin] Running
+[2026-09-02T19:37:02.667Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:37:02.730Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:37:02.731Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:37:02.757Z] [INFO] [admin] Running
+[2026-09-02T19:37:05.197Z] [WARN] [wa-handler] getSock called but sock is null
+[2026-09-02T19:37:51.326Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:38:03.789Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T19:38:30.760Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T19:38:56.174Z] [INFO] [wa-handler] DM dari 178206950817860 diabaikan (tidak di whitelist). Whitelist aktif: ["6281365000276"]
+[2026-09-02T19:42:50.769Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:42:50.790Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:42:50.791Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:42:50.821Z] [INFO] [admin] Running
+[2026-09-02T19:48:43.957Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T19:48:57.303Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T19:49:18.232Z] [INFO] [wa-handler] DM dari 178206950817860 diabaikan (tidak di whitelist).
+[2026-09-02T19:54:20.530Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T19:54:20.551Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T19:54:20.552Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T19:54:20.579Z] [INFO] [admin] Running
+[2026-09-02T20:02:58.204Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T20:06:02.950Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T20:07:43.345Z] [INFO] [wa-handler] DM dari 101735225909493 diabaikan (tidak di whitelist).
+[2026-09-02T20:20:38.793Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T20:20:38.810Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T20:20:38.811Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T20:20:38.817Z] [INFO] [admin] Running on http://localhost:3001
+[2026-09-02T20:21:01.569Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T20:21:01.586Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T20:21:01.587Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T20:21:01.593Z] [INFO] [admin] Running on http://localhost:3001
+[2026-09-02T20:31:56.086Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T20:31:56.103Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T20:31:56.104Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T20:31:56.109Z] [INFO] [admin] Running on http://localhost:3001
+[2026-09-02T20:42:30.940Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T20:42:30.958Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T20:42:30.959Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T20:42:30.965Z] [INFO] [admin] Running on http://localhost:3001
+[2026-09-02T20:49:20.973Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T20:49:20.994Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T20:49:20.995Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T20:49:21.060Z] [INFO] [admin] Running
+[2026-09-02T20:49:46.403Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T20:49:46.423Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T20:49:46.424Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T20:49:46.454Z] [INFO] [admin] Running
+[2026-09-02T20:52:00.272Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T20:52:10.552Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T20:52:23.732Z] [INFO] [wa-handler] Pesan grup 6281232553750-1462221405@g.us (alumni SMADA 87) dicatat (tuli).
+[2026-09-02T20:58:33.991Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T20:58:34.012Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T20:58:34.013Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T20:58:34.040Z] [INFO] [admin] Running
+[2026-09-02T21:00:21.281Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:00:36.201Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T21:10:57.673Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T21:10:57.693Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T21:10:57.694Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T21:10:57.721Z] [INFO] [admin] Running
+[2026-09-02T21:14:03.820Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:15:03.428Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T21:22:16.608Z] [WARN] [wa-handler] Disconnected (503), reconnecting...
+[2026-09-02T21:22:23.358Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:27:14.827Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T21:27:14.847Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T21:27:14.848Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T21:27:14.875Z] [INFO] [admin] Running
+[2026-09-02T21:29:35.580Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:31:56.601Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T21:31:56.623Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T21:31:56.624Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T21:31:56.652Z] [INFO] [admin] Running
+[2026-09-02T21:33:54.544Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:35:17.607Z] [WARN] [wa-handler] Disconnected (undefined), reconnecting...
+[2026-09-02T21:35:24.037Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:35:34.532Z] [WARN] [wa-handler] Disconnected (undefined), reconnecting...
+[2026-09-02T21:35:40.913Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:35:56.833Z] [WARN] [wa-handler] Disconnected (undefined), reconnecting...
+[2026-09-02T21:36:03.834Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:37:39.207Z] [WARN] [wa-handler] Disconnected (undefined), reconnecting...
+[2026-09-02T21:37:45.713Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:38:24.545Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T21:38:24.565Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T21:38:24.566Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T21:38:24.594Z] [INFO] [admin] Running
+[2026-09-02T21:39:18.102Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:41:13.443Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T21:41:13.465Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T21:41:13.467Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T21:41:13.494Z] [INFO] [admin] Running
+[2026-09-02T21:41:50.449Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:43:23.651Z] [INFO] [wa-handler] Pesan grup 120363427108221180@g.us (TEST GROUP) dicatat (tuli).
+[2026-09-02T21:46:15.412Z] [WARN] [wa-handler] Disconnected (503), reconnecting...
+[2026-09-02T21:46:21.841Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:47:24.585Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T21:47:24.649Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T21:47:24.650Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T21:47:24.676Z] [INFO] [admin] Running
+[2026-09-02T21:50:52.877Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T21:50:55.016Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T21:53:07.879Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T21:53:29.594Z] [INFO] [wa-handler] Pesan grup 120363427108221180@g.us (TEST GROUP) dicatat (tuli).
+[2026-09-02T21:59:45.864Z] [INFO] [wa-handler] Pesan grup 6281232553750-1462221405@g.us (alumni SMADA 87) dicatat (tuli).
+[2026-09-02T22:13:27.243Z] [INFO] [wa-handler] Pesan grup 6281232553750-1462221405@g.us (alumni SMADA 87) dicatat (tuli).
+[2026-09-02T22:13:37.586Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T22:13:37.617Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T22:13:37.618Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T22:13:37.691Z] [INFO] [admin] Running
+[2026-09-02T22:16:57.539Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T22:16:57.571Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T22:16:57.572Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T22:16:57.601Z] [INFO] [admin] Running
+[2026-09-02T22:17:29.764Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T22:17:29.785Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T22:17:29.786Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T22:17:29.812Z] [INFO] [admin] Running
+[2026-09-02T22:22:21.510Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T22:22:43.374Z] [INFO] [broadcast] Sent to 120363427108221180@g.us
+[2026-09-02T22:28:06.035Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T22:28:06.057Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T22:28:06.058Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T22:28:06.085Z] [INFO] [admin] Running
+[2026-09-02T22:29:50.350Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T22:37:05.833Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T22:37:05.854Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T22:37:05.855Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T22:37:05.881Z] [INFO] [admin] Running
+[2026-09-02T22:38:01.760Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T22:47:23.498Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T22:47:23.518Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T22:47:23.519Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T22:47:23.546Z] [INFO] [admin] Running
+[2026-09-02T22:49:55.661Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T23:01:57.612Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T23:01:57.673Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T23:01:57.674Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T23:01:57.700Z] [INFO] [admin] Running
+[2026-09-02T23:12:27.274Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T23:12:27.306Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T23:12:27.309Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T23:12:27.352Z] [INFO] [admin] Running
+[2026-09-02T23:13:01.349Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T23:13:01.381Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T23:13:01.383Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T23:13:01.423Z] [INFO] [admin] Running
+[2026-09-02T23:15:47.121Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T23:32:57.714Z] [INFO] [main] Starting WA-STB Bot v1.0.0 (admin)
+[2026-09-02T23:32:57.734Z] [WARN] [telegram] Telegram bot not configured
+[2026-09-02T23:32:57.735Z] [INFO] [main] Admin mode ready; WhatsApp will start only from Start Bot action.
+[2026-09-02T23:32:57.761Z] [INFO] [admin] Running
+[2026-09-02T23:42:32.550Z] [INFO] [wa-handler] WhatsApp connected!
+[2026-09-02T23:47:49.079Z] [INFO] [broadcast] Sent to 120363427108221180@g.us

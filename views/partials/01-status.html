@@ -1,0 +1,16 @@
+<div class="card">
+    <div class="row" style="margin-bottom:0; align-items: flex-end;">
+        <div class="col" style="flex:2;">
+            <span class="small">Status</span>
+            <div><span id="statusDisplay" style="font-weight:bold;color:#f59e0b">Disconnected</span></div>
+        </div>
+        <div class="col" style="flex:4; text-align:right;">
+            <span class="small" id="licDisplay">Lisensi: <span id="licStatus">Aktif</span></span>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+                <input id="licKeyInput" type="text" placeholder="Kode Lisensi" style="width:130px; padding:6px; font-size:11px;">
+                <button class="info" onclick="activateLicense()" style="padding:6px 12px; font-size:11px;">Aktivasi</button>
+                <button class="danger" onclick="revokeLicense()" style="padding:6px 8px; font-size:11px; background:#ef4444; border:none; color:#fff; border-radius:4px; cursor:pointer;" title="Cabut Lisensi">Reset</button>
+            </div>
+        </div>
+    </div>
+</div>

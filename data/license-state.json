@@ -1,4 +1,8 @@
 {
-  "key": "WASTB-2T4TQR-5294",
-  "expires_at": "2026-10-01T01:01:21.697Z"
+  "key": "03-WAG",
+  "active": true,
+  "activatedAt": "2026-09-07T00:42:44.267Z",
+  "details": {
+    "raw": "WA-STB License API v6 is running."
+  }
 }

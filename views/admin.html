@@ -1,184 +1,26 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>WA4GROUP PANEL</title>
-    <meta name="theme-color" content="#a855f7">
-    <link rel="manifest" href="/manifest.json">
-    <style>
-        body{background:#0f172a;color:#f8fafc;font-family:sans-serif;margin:0;padding:10px;box-sizing:border-box}
-        .container{max-width:600px;margin:auto}
-        .card{background:#1e293b;padding:15px;border-radius:10px;margin-bottom:15px}
-        h2,h3{margin-top:0;color:#a855f7}
-        input,select,textarea{width:100%;padding:8px;margin:5px 0;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:6px;box-sizing:border-box}
-        button{padding:8px 12px;background:#a855f7;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:5px}
-        button.danger{background:#ef4444}button.success{background:#10b981}
-        .flex{display:flex;gap:6px;flex-wrap:wrap}
-        .small{font-size:12px;color:#94a3b8}
-        .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;z-index:999}
-        .modal.active{display:flex}
-        .modal-content{background:#1e293b;padding:20px;border-radius:10px;max-width:95%;max-height:90%;overflow:auto;text-align:center}
-        .task-item{background:#0f172a;padding:10px;border-radius:6px;margin-bottom:8px;text-align:left;border-left:4px solid #a855f7}
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="card">
-            <h2>WA4GROUP PANEL</h2>
-            <div style="font-size:14px;padding:6px;background:#334155;border-radius:4px;margin-bottom:10px">Status: <b id="waStatus">STATUS_DISPLAY</b></div>
-            <div class="flex">
-                <form method="POST" action="/admin/start" style="flex:1"><button class="success" style="width:100%;padding:6px;font-size:12px" DISABLE_START>Start</button></form>
-                <form method="POST" action="/admin/stop" style="flex:1"><button class="danger" style="width:100%;padding:6px;font-size:12px" DISABLE_STOP>Stop</button></form>
-                <button class="danger" onclick="showQrModal()" style="flex:1;padding:6px;font-size:12px">QR</button>
-                <button class="danger" onclick="showResetModal()" style="padding:6px;font-size:12px">Reset</button>
-            </div>
-        </div>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>wa4grup panel</title><meta name="theme-color" content="#3b82f6"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-title" content="WA-STB"><meta name="apple-mobile-web-app-capable" content="yes"><style>body{background:#0f172a;color:#f8fafc;font-family:sans-serif;margin:0;padding:0;font-size:14px}.container{max-width:900px;margin:0 auto;padding:15px}h1{font-size:18px;margin:0 0 8px 0;color:#3b82f6;font-weight:bold}.card{background:#1e293b;padding:12px 15px;border-radius:10px;margin-bottom:12px}.card h3{font-size:13px;margin:0 0 8px 0;color:#94a3b8;text-transform:uppercase;letter-spacing:1px}.row{display:flex;gap:8px;margin-bottom:10px}.col{flex:1}.small{font-size:11px;color:#94a3b8;margin-bottom:2px}input,textarea,select{width:100%;padding:8px 10px;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:6px;box-sizing:border-box;font-size:13px}textarea{resize:vertical;font-family:inherit}button{padding:8px 14px;border:none;border-radius:6px;color:#fff;font-weight:bold;cursor:pointer;font-size:12px}button:disabled{background:#475569!important;cursor:not-allowed;opacity:0.5}.success{background:#10b981}.danger{background:#ef4444}.warn{background:#f59e0b;color:#0f172a}.info{background:#3b82f6}.mono{font-family:monospace;font-size:12px;color:#e2e8f0}.log-box{background:#0f172a;border:1px solid #334155;border-radius:6px;padding:8px;max-height:300px;overflow-y:auto;font-size:12px;font-family:monospace;line-height:1.6}.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);justify-content:center;align-items:center;z-index:999}.modal.active{display:flex}.modal-content{background:#1e293b;padding:20px;border-radius:12px;width:90%;max-width:350px}.modal-content h3{margin:0 0 10px 0;color:#f8fafc;text-transform:none;letter-spacing:0}</style></head><body>
+<div class="container">
+    <h1>wa4grup panel</h1>
+    <!--INJECT_PARTIALS-->
+</div>
 
-        <div class="card">
-            <h3>Pengaturan Broadcast</h3>
-            <div class="small">List Group (Format: Nama|ID,Nama|ID)</div>
-            <textarea id="targetGroups" placeholder="Grup Test|12345@g.us,Grup SMADA|67890@g.us"></textarea>
-            <button onclick="saveTargets()">Simpan Daftar Target</button>
-        </div>
+<div id="qrModal" class="modal"><div class="modal-content" style="text-align:center">
+<h3>Scan QR WhatsApp</h3>
+<div id="qrModalBody" style="margin:15px 0">
+    <img id="qrImage" src="/qr-tmp.png" style="width:250px;max-width:100%;border-radius:8px;display:none">
+    <p id="qrText" style="color:#94a3b8;font-size:13px">Memuat QR Code...</p>
+</div>
+<button onclick="toggleQrModal()" style="background:#64748b">Tutup</button>
+</div></div>
 
-        <div class="card">
-            <h3>Manajemen Tugas Harian (Cron)</h3>
-            <div id="taskList" style="margin-bottom:10px"></div>
-            <button onclick="showTaskModal()" style="background:#a855f7;width:100%">+ Tambah Tugas Baru</button>
-        </div>
+<div id="resetModal" class="modal"><div class="modal-content">
+<h3>Reset Session</h3>
+<div id="resetStep1"><p style="color:#94a3b8;font-size:13px">Kirim OTP ke Telegram dulu</p><button onclick="requestResetOtp()" class="warn">Kirim OTP</button></div>
+<div id="resetStep2" style="display:none"><input id="resetOtp" maxlength="6" placeholder="000000" style="font-size:24px;text-align:center;letter-spacing:8px"><button onclick="confirmReset()" class="danger" style="margin-top:6px">Reset Sekarang</button></div>
+<p id="resetMsg" style="font-size:12px;color:#a855f7;margin-top:10px"></p>
+<button onclick="closeResetModal()" style="margin-top:10px;background:#64748b">Batal</button>
+</div></div>
 
-        <div class="card">
-            <h3>Pesan Manual</h3>
-            <textarea id="manualMsg" rows="3" placeholder="Isi pesan..."></textarea>
-            <div class="small">Pilih Target Broadcast:</div>
-            <div id="targetCheckboxes" class="flex" style="margin-top:5px"></div>
-            <button onclick="sendManual()" style="width:100%">Kirim Sekarang</button>
-        </div>
-
-        <div class="card">
-            <h3>Log JID Terakhir</h3>
-            <div id="jidLogs" style="background:#0f172a;padding:8px;border-radius:6px;font-family:monospace;font-size:11px;max-height:100px;overflow:auto;border:1px solid #334155">
-                <i>Menunggu pesan masuk...</i>
-            </div>
-            <button onclick="refreshJidLogs()" style="padding:4px 8px;font-size:11px;background:#64748b;margin-top:8px">Refresh Log</button>
-        </div>
-
-        <div class="card"><h3>AI Gateway Config</h3><div class="small">Gateway URL:</div><input id="aiUrl" value="AI_URL"><div class="small">API Key:</div><input id="aiKey" type="password" value="AI_KEY"><div class="small">Model:</div><input id="aiModel" value="AI_MODEL"><button onclick="saveAi()">Simpan AI Config</button></div>
-        
-        <div class="card"><h3>Ganti Password Admin</h3><input id="p1" type="password" placeholder="Password Lama"><input id="p2" type="password" placeholder="Password Baru"><button onclick="savePwd()">Simpan Password</button></div>
-
-        <div class="card"><h3>Lisensi</h3><div class="small">Status: LIC_STATUS</div><div style="border:1px solid #334155;border-radius:8px;padding:12px;margin-top:8px;background:#0f172a"><div class="small">License Key:</div><input id="licKey" value="LIC_KEY"><div class="small" style="margin-top:6px">LIC_INFO</div><div style="margin-top:10px"><button onclick="saveLic()">Aktifkan</button><button class="danger" style="margin-left:8px" onclick="revokeLic()">Logout</button></div></div></div>
-
-        <div class="card" style="text-align:center"><a href="/admin/logout" style="color:#ef4444;text-decoration:none;font-weight:bold">Logout</a></div>
-    </div>
-
-    <!-- Modals -->
-    <div id="qrModal" class="modal"><div class="modal-content"><h3>QR Code</h3><div id="qrContent">QR_QRIMG</div><button onclick="closeQrModal()" style="margin-top:15px">Tutup</button></div></div>
-
-    <div id="resetModal" class="modal"><div class="modal-content">
-        <h3>Reset Session</h3>
-        <div id="resetStep1"><p style="color:#94a3b8;font-size:13px">Kirim OTP ke Telegram dulu</p><button onclick="requestResetOtp()">Kirim OTP</button></div>
-        <div id="resetStep2" style="display:none"><input style="font-size:24px;text-align:center;letter-spacing:8px" id="resetOtp" maxlength="6" placeholder="000000"><button onclick="confirmReset()">Reset Sekarang</button></div>
-        <p id="resetMsg" style="font-size:12px;color:#a855f7;margin-top:10px"></p>
-        <button style="margin-top:10px;background:#64748b" onclick="closeResetModal()">Batal</button>
-    </div></div>
-
-    <div id="taskModal" class="modal"><div class="modal-content">
-        <h3>Tambah Tugas Cron</h3>
-        <input id="taskName" placeholder="Nama (ex: Pagi)">
-        <input id="taskSchedule" placeholder="Cron (ex: 0 7 * * *)">
-        <textarea id="taskMessage" placeholder="Pesan harian..."></textarea>
-        <div class="small" style="text-align:left">Pilih Target Grup:</div>
-        <div id="targetTaskCheckboxes" class="flex" style="margin:5px 0;text-align:left"></div>
-        <button onclick="saveTask()">Simpan Tugas</button>
-        <button class="danger" onclick="closeTaskModal()">Batal</button>
-    </div></div>
-
-    <script>
-        let config = { groups: '', tasks: [] };
-        async function loadConfig() {
-            const r = await fetch('/admin/broadcast-config');
-            config = await r.json();
-            document.getElementById('targetGroups').value = config.groups || '';
-            renderTasks();
-            renderCheckboxes();
-        }
-
-        function renderTasks() {
-            const list = document.getElementById('taskList');
-            if(!config.tasks || config.tasks.length === 0) { list.innerHTML = '<i class="small">Belum ada tugas terjadwal.</i>'; return; }
-            list.innerHTML = config.tasks.map((t, i) => `
-                <div class="task-item">
-                    <b>${t.name}</b> <span class="small">(${t.schedule})</span>
-                    <div class="small" style="margin-top:4px">${t.message.substring(0, 50)}...</div>
-                    <button class="danger" style="padding:2px 6px;font-size:10px;margin-top:5px" onclick="deleteTask(${i})">Hapus</button>
-                </div>
-            `).join('');
-        }
-
-        function renderCheckboxes() {
-            const groups = (config.groups || '').split(',').map(s => s.trim()).filter(s => s.includes('|'));
-            const html = groups.map(g => {
-                const [name, id] = g.split('|');
-                return `<label class="small" style="margin-right:10px"><input type="checkbox" name="targets" value="${id}"> ${name}</label>`;
-            }).join('');
-            document.getElementById('targetCheckboxes').innerHTML = html || '<i>Set daftar target dulu.</i>';
-            document.getElementById('targetTaskCheckboxes').innerHTML = html || '<i>Set daftar target dulu.</i>';
-        }
-
-        async function saveTargets() {
-            config.groups = document.getElementById('targetGroups').value;
-            const r = await fetch('/admin/broadcast-save', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(config) });
-            alert((await r.json()).message);
-            renderCheckboxes();
-        }
-
-        function showTaskModal() { document.getElementById('taskModal').classList.add('active'); }
-        function closeTaskModal() { document.getElementById('taskModal').classList.remove('active'); }
-
-        async function saveTask() {
-            const name = document.getElementById('taskName').value;
-            const schedule = document.getElementById('taskSchedule').value;
-            const message = document.getElementById('taskMessage').value;
-            const targets = Array.from(document.querySelectorAll('#targetTaskCheckboxes input:checked')).map(i => i.value);
-            if(!name || !schedule || !message || targets.length === 0) { alert('Lengkapi semua data!'); return; }
-            
-            config.tasks.push({ name, schedule, message, targets });
-            const r = await fetch('/admin/broadcast-save', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(config) });
-            const d = await r.json();
-            if(d.success) { closeTaskModal(); renderTasks(); }
-            alert(d.message);
-        }
-
-        async function deleteTask(index) {
-            if(!confirm('Hapus tugas ini?')) return;
-            config.tasks.splice(index, 1);
-            const r = await fetch('/admin/broadcast-save', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(config) });
-            if((await r.json()).success) renderTasks();
-        }
-
-        async function sendManual() {
-            const text = document.getElementById('manualMsg').value;
-            const targets = Array.from(document.querySelectorAll('#targetCheckboxes input:checked')).map(i => i.value);
-            if(!text || targets.length === 0) { alert('Isi pesan dan pilih target!'); return; }
-            const r = await fetch('/api/broadcast', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ text, targets }) });
-            alert((await r.json()).message);
-        }
-
-        async function saveAi(){const u=document.getElementById('aiUrl').value,k=document.getElementById('aiKey').value,m=document.getElementById('aiModel').value;const r=await fetch('/admin/config/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({aiUrl:u,apiKey:k,model:m})});alert((await r.json()).message)}
-        async function savePwd(){const o=document.getElementById('p1').value,n=document.getElementById('p2').value;if(!o||!n){alert('Isi kedua field');return}const r=await fetch('/admin/auth/change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oldPassword:o,newPassword:n})});alert((await r.json()).message)}
-        async function saveLic(){const key=document.getElementById('licKey').value.trim();if(!key){alert('Masukkan kode lisensi');return}const r=await fetch('/admin/auth/activate-license',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});const d=await r.json();alert(d.message);if(d.success)location.reload()}
-        async function revokeLic(){if(!confirm('Logout lisensi?'))return;const r=await fetch('/admin/auth/revoke-license',{method:'POST'});const d=await r.json();alert(d.message);location.reload()}
-        function showQrModal(){document.getElementById('qrModal').classList.add('active')}
-        function closeQrModal(){document.getElementById('qrModal').classList.remove('active')}
-        function showResetModal(){document.getElementById('resetModal').classList.add('active');document.getElementById('resetStep1').style.display='block';document.getElementById('resetStep2').style.display='none';document.getElementById('resetMsg').innerText='';document.getElementById('resetOtp').value=''}
-        function closeResetModal(){document.getElementById('resetModal').classList.remove('active')}
-        async function requestResetOtp(){document.getElementById('resetMsg').innerText='Mengirim...';const r=await fetch('/admin/reset-request-otp',{method:'POST'});const d=await r.json();if(d.success){document.getElementById('resetStep1').style.display='none';document.getElementById('resetStep2').style.display='block';document.getElementById('resetMsg').innerText='Cek Telegram.'}else{document.getElementById('resetMsg').innerText='Gagal: '+d.message}}
-        async function confirmReset(){const otp=document.getElementById('resetOtp').value.trim();if(!otp){alert('Isi OTP');return}const r=await fetch('/admin/verify-reset-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({otp})});const d=await r.json();if(d.success)location.reload()}
-        async function refreshJidLogs(){const r=await fetch('/api/jid-logs');const d=await r.json();if(d.logs && d.logs.length > 0){document.getElementById('jidLogs').innerHTML = d.logs.map(l => `<div><b>${l.name}</b>: <code>${l.jid}</code></div>`).join('');}else{document.getElementById('jidLogs').innerHTML='<i>Belum ada JID.</i>';}}
-        
-        loadConfig();
-        refreshJidLogs();
-    </script>
-</body>
-</html>
+<script src="/js/admin-core.js"></script>
+<script src="/js/admin-modules.js"></script>
+</body></html>

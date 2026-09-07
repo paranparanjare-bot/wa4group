@@ -1,12 +1,19 @@
 const fetch = require('node-fetch');
+// Load berita terbaru
+const fs = require('fs');
+function getBerita() {
+    try {
+        return JSON.parse(fs.readFileSync('/home/server/workspace/rss-fetcher/daily-export.json', 'utf8'));
+    } catch(e) { return { Nasional: [], JawaTimur: [], Banyuwangi: [] }; }
+}
+
+// Dalam persona AI:
+// 'Gunakan data di konstanta BERITA (Nasional, JawaTimur, Banyuwangi) untuk menjawab pertanyaan user.'
+
+const path = require('path');
 const { log, searchKnowledgeBase, findKbAnswer } = require('./utils');
 
-const SYSTEM_PROMPT = `Kamu adalah asisten customer service ramah yang mewakili toko. 
-Gunakan Bahasa Indonesia natural, singkat, dan profesional.
-PENTING:
-1. Jawab pertanyaan berdasarkan informasi Knowledge Base yang diberikan.
-2. Jika informasi tidak ada di Knowledge Base, JANGAN MENGARANG. Jawab: "Mohon maaf, saya belum memiliki informasi mengenai hal tersebut. Pesan Anda telah diteruskan ke admin kami untuk direspon segera." dan informasikan bahwa customer menunggu jawaban.
-3. JANGAN PERNAH menyertakan kode teknis atau catatan developer. Berbicaralah murni sebagai CS.`;
+const DEFAULT_PERSONA = 'Kamu adalah sekretaris grup WhatsApp yang ramah dan pintar. Jawab semua pesan dengan santai, sopan, dan menarik.';
 
 function getAIConfig() {
   return {
@@ -28,12 +35,32 @@ async function askAI(userMessage) {
     return 'Maaf, saat ini bot berjalan dalam mode KB-only. Silakan cek menu utama atau isi data usaha di admin panel.';
   }
 
-  const kbResult = searchKnowledgeBase(userMessage);
-  let systemPrompt = SYSTEM_PROMPT;
+  const HARDCODED_RULES = `\n\nATURAN PENTING:
+- DATA BERITA: Kamu PUNYA akses ke data berita terbaru di variabel BERITA (object dengan key: Nasional, JawaTimur, Banyuwangi). Setiap item punya field title dan link. Gunakan data ini untuk menjawab pertanyaan terkait berita, jangan membuat berita sendiri. Tampilkan judul + 2 kalimat ringkasan + link asli (valid, bisa diklik).
+- KATEGORI: Jika user tanya "berita nasional" -> pakai BERITA.Nasional. "berita jatim"/"jawa timur" -> BERITA.JawaTimur. "banyuwangi" -> BERITA.Banyuwangi.
+- PENTING: DILARANG menggunakan URL shortener (seperti bit.ly, dll) karena sering tidak valid. Gunakan URL sumber asli yang benar-benar bisa diakses atau biarkan tanpa link jika tidak yakin.
+
+- KHUSUS berita Banyuwangi dan Jatim: Jika berita utama nasional sepi, carilah topik dari portal berita lokal Jatim atau Banyuwangi (seperti banyuwangikab.go.id atau portal berita daerah lainnya) jika memungkinkan.
+- Jika data RSS tidak ada, jangan bilang "tidak ada berita", tapi sebutkan "Belum ada update terbaru dari portal berita lokal hari ini" dan ajak diskusi santai.
+
+- PENTING: Berita WAJIB diambil dari kejadian dalam 24 jam terakhir. Jika AI tidak menemukan berita baru dalam 24 jam, jangan buat berita bohong/lama. Tuliskan "Belum ada berita signifikan dalam 24 jam terakhir, mari kita seruput kopi saja."
+\n- Bicara layaknya manusia sungguhan, jangan berlagak seperti bot/mesin.\n- JANGAN mengeluarkan teks log, kata 'skipped:', atau tulisan teknis.\n- Jika ada yang bertanya soal teknis (server, API key, gateway, cronjob, database), elaklah dengan sopan santai layaknya orang awam.`;
+
+  let systemPrompt = DEFAULT_PERSONA;
+  try {
+    const cfgPath = path.join(__dirname, '..', 'data', 'broadcast-config.json');
+    if (fs.existsSync(cfgPath)) {
+      const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      if (cfg.aiPersona && cfg.aiPersona.trim()) systemPrompt = cfg.aiPersona.trim();
+    }
+  } catch(e) {}
+  
+  systemPrompt += HARDCODED_RULES;
+  // Inject data berita aktual ke prompt (AI tidak bisa baca variabel JS)
+  try {
+    systemPrompt += `\n\nDATA BERITA TERBARU (JSON):\n${JSON.stringify(getBerita())}`;
+  } catch(e) {}
   const { apiUrl, apiKey, model } = getAIConfig();
-  if (kbResult) {
-    systemPrompt += `\n\nBerikut adalah informasi dari knowledge base yang relevan:\n${kbResult}`;
-  }
 
   try {
     const res = await fetch(`${apiUrl}/v1/chat/completions`, {
@@ -48,7 +75,7 @@ async function askAI(userMessage) {
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userMessage },
         ],
-        max_tokens: 500,
+        max_tokens: 600,
         temperature: 0.7,
         stream: false,
       }),

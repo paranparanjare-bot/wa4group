@@ -1,0 +1,38 @@
+<div class="card">
+    <h3>Daftar Cronjob Aktif</h3>
+    <div id="cronList" style="margin-bottom: 12px;">
+        <div style="color:#64748b;font-size:12px">Memuat cronjob...</div>
+    </div>
+    
+    <div style="border-top: 1px solid #334155; margin: 12px 0;"></div>
+    
+    <h3>Tambah Jadwal Baru</h3>
+    <div class="row">
+        <div class="col" style="flex:1;">
+            <div class="small">Waktu (HH:MM)</div>
+            <input id="cronTime" type="time" value="08:00">
+        </div>
+        <div class="col" style="flex:3;">
+            <div class="small">Hari</div>
+            <div id="cronDays" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; font-size:12px;">
+                <label><input type="checkbox" value="1" checked> Sen</label>
+                <label><input type="checkbox" value="2" checked> Sel</label>
+                <label><input type="checkbox" value="3" checked> Rab</label>
+                <label><input type="checkbox" value="4" checked> Kam</label>
+                <label><input type="checkbox" value="5" checked> Jum</label>
+                <label><input type="checkbox" value="6" checked> Sab</label>
+                <label><input type="checkbox" value="0" checked> Min</label>
+            </div>
+        </div>
+    </div>
+    
+    <div class="small" style="margin-top:8px;">Target Grup:</div>
+    <div id="cronGroupCheckboxes" style="margin: 6px 0; max-height: 120px; overflow-y: auto; background: #0f172a; padding: 6px 10px; border-radius: 6px; border: 1px solid #334155;">
+        <div style="color:#64748b; font-size:12px;">Memuat daftar grup...</div>
+    </div>
+    
+    <div class="small" style="margin-top:8px;">Pesan (Mentah):</div>
+    <textarea id="cronText" rows="2" placeholder="Contoh: Kirimkan rekap laporan harian"></textarea>
+    
+    <button onclick="addCronjob()" class="success" style="margin-top:8px;">Simpan Jadwal</button>
+</div>

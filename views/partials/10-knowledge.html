@@ -1,0 +1,59 @@
+<div class="card">
+    <h3>Knowledge Base (KB) Usaha</h3>
+    <div class="small">Pilih File KB:</div>
+    <select id="kbFileSelect" onchange="loadKbContent()" style="margin-bottom:8px;">
+        <option value="">-- Pilih File --</option>
+    </select>
+    <textarea id="kbContentArea" rows="6" placeholder="Isi Knowledge Base..."></textarea>
+    <button onclick="saveKbContent()" class="info" style="margin-top:8px">Simpan KB</button>
+</div>
+
+<script>
+async function loadKbList() {
+    try {
+        const r = await fetch('/admin/kb/list');
+        const files = await r.json();
+        const sel = document.getElementById('kbFileSelect');
+        sel.innerHTML = '<option value="">-- Pilih File --</option>';
+        files.forEach(f => {
+            const opt = document.createElement('option');
+            opt.value = f;
+            opt.textContent = f;
+            sel.appendChild(opt);
+        });
+        if(files.length > 0) {
+            sel.value = files[0];
+            loadKbContent();
+        }
+    } catch(e) {}
+}
+
+async function loadKbContent() {
+    const filename = document.getElementById('kbFileSelect').value;
+    if(!filename) { document.getElementById('kbContentArea').value = ''; return; }
+    try {
+        const r = await fetch('/admin/kb/get/' + filename);
+        const data = await r.json();
+        document.getElementById('kbContentArea').value = data.content || '';
+    } catch(e) {}
+}
+
+async function saveKbContent() {
+    const filename = document.getElementById('kbFileSelect').value;
+    const content = document.getElementById('kbContentArea').value;
+    if(!filename) return alert('Pilih file dulu');
+    try {
+        const r = await fetch('/admin/kb/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename, content })
+        });
+        const res = await r.json();
+        alert(res.message || 'Berhasil disimpan');
+    } catch(e) {
+        alert('Gagal menyimpan KB');
+    }
+}
+
+setTimeout(loadKbList, 500);
+</script>

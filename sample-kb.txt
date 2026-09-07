@@ -1,0 +1,5 @@
+# Knowledge Base Sample (Contoh Informasi Usaha)
+- Nama Usaha: Contoh Usaha Anda
+- Jam Operasional: Senin - Jumat, 08:00 - 17:00 WIB
+- Informasi Produk / Layanan: Tuliskan rincian produk, harga, atau jasa di sini.
+- Kontak / Lokasi: Jl. Contoh No. 123, Kota Anda

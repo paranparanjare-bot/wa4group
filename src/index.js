@@ -1,18 +1,28 @@
-require('dotenv').config();
+const path = require('path');
+const fs = require('fs');
 const { log, ensureDir } = require('./utils');
 const { startWA, getSock } = require('./wa-handler');
 const { cleanupOldReceipts } = require('./media-manager');
 const { startTelegramBot, setWASockRef, sendMsg } = require('./telegram-handler');
 const { startAdminServer } = require('./admin-server');
 const { checkExpiredTransactions, expireTransaction } = require('./transaction-manager');
+const DATA_DIR = path.join(__dirname, '..', 'data');
 
 const botOnlyMode = process.argv.includes('--bot-only');
 
 async function main() {
   log('info', 'main', `Starting WA-STB Bot v1.0.0 (${botOnlyMode ? 'bot-only' : 'admin'})`);
 
-  ['data/sessions', 'data/media/qris', 'data/media/receipts', 'data/knowledge', 'logs']
-    .forEach(d => ensureDir(require('path').join(__dirname, '..', d)));
+  ['data/sessions', 'data/media/qris', 'data/media/receipts', 'data/knowledge', 'logs'].forEach(d => {
+    ensureDir(require('path').join(__dirname, '..', d));
+  });
+
+  // Auto-init sample KB if missing
+  const sampleSrc = path.join(__dirname, '..', 'sample-kb.txt');
+  const targetKb = path.join(DATA_DIR, 'knowledge', 'knowledge-base.txt');
+  if (!fs.existsSync(targetKb) && fs.existsSync(sampleSrc)) {
+    fs.copyFileSync(sampleSrc, targetKb);
+  }
 
   cleanupOldReceipts();
   setInterval(cleanupOldReceipts, 30 * 60 * 1000);

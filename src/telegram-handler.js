@@ -8,8 +8,17 @@ const {
   getFinalNotaMessage, getReceiptMessage, resetTransaction, getAllPending,
 } = require('./transaction-manager');
 
-const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const ADMIN_ID = process.env.TELEGRAM_ADMIN_ID;
+
+function readEnvDirect(key) {
+    const p = path.join(DATA_DIR, '..', '.env');
+    if (!fs.existsSync(p)) return '';
+    const content = fs.readFileSync(p, 'utf8');
+    const m = content.match(new RegExp('^' + key + '=(.*)', 'm'));
+    return m ? m[1].trim() : '';
+}
+function getTgToken() { return process.env.TELEGRAM_BOT_TOKEN || readEnvDirect('TELEGRAM_BOT_TOKEN'); }
+function getTgAdmin() { return process.env.TELEGRAM_ADMIN_ID || readEnvDirect('TELEGRAM_ADMIN_ID'); }
+
 const KB_DIR = path.join(DATA_DIR, 'knowledge');
 let offset = 0;
 let awaitingKB = null;
@@ -23,9 +32,9 @@ function setWASockRef(fn) { getSockRef = fn; }
 function getWASock() { return getSockRef ? getSockRef() : null; }
 
 async function sendMsg(chatId, text, opts = {}) {
-  if (!TOKEN || !chatId) return;
+  if (!getTgToken() || !chatId) return;
   try {
-    await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+    await fetch(`https://api.telegram.org/bot${getTgToken()}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'Markdown', ...opts }),
@@ -34,14 +43,14 @@ async function sendMsg(chatId, text, opts = {}) {
 }
 
 async function sendPhoto(chatId, buffer, opts = {}) {
-  if (!TOKEN || !chatId) return;
+  if (!getTgToken() || !chatId) return;
   try {
     const form = new FormData();
     form.append('chat_id', String(chatId));
     form.append('photo', buffer, { filename: 'qr.png', contentType: 'image/png' });
     if (opts.caption) form.append('caption', opts.caption);
     if (opts.parse_mode) form.append('parse_mode', opts.parse_mode);
-    await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, {
+    await fetch(`https://api.telegram.org/bot${getTgToken()}/sendPhoto`, {
       method: 'POST',
       body: form,
     });
@@ -53,28 +62,25 @@ async function sendPhotoMsg(chatId, buffer, caption = '') {
 }
 
 async function sendQRToTelegram(qrString) {
-  if (!ADMIN_ID) return;
+  if (!getTgAdmin()) return;
   lastQR = qrString;
   const QRCode = require('qrcode');
   try {
     const buffer = await QRCode.toBuffer(qrString, { width: 300, margin: 2 });
-    await sendPhoto(ADMIN_ID, buffer, { caption: '📱 Scan QR code WhatsApp di bawah ya', parse_mode: 'Markdown' });
+    await sendPhoto(getTgAdmin(), buffer, { caption: '📱 Scan QR code WhatsApp di bawah ya', parse_mode: 'Markdown' });
   } catch (e) { log('error', 'telegram', 'QR send failed', { error: e.message }); }
 }
 
 async function handleCommand(chatId, text) {
-  if (String(chatId) !== String(ADMIN_ID)) return;
-
-  if (awaitingKB && !text.startsWith('/')) {
-    const fp = path.join(KB_DIR, awaitingKB.filename);
-    fs.writeFileSync(fp, text, 'utf-8');
-    sendMsg(chatId, '✅ Knowledge base *' + awaitingKB.filename + '* berhasil disimpan (' + text.length + ' karakter).');
-    awaitingKB = null;
-    return;
-  }
-  awaitingKB = null;
+  if (String(chatId) !== String(getTgAdmin())) return;
 
   const lower = text.toLowerCase().trim();
+
+  if (!text.startsWith('/')) {
+    // Teruskan obrolan ke AI Asisten Telegram
+    await handleTelegramAI(chatId, text);
+    return;
+  }
 
   if (['/start', '/menu', '/help'].includes(lower)) {
     const icon = waStatus === 'open' ? '🟢' : '🔴';
@@ -204,15 +210,15 @@ async function handleCommand(chatId, text) {
 }
 
 async function pollUpdates() {
-  if (!TOKEN || !ADMIN_ID) return;
+  if (!getTgToken() || !getTgAdmin()) return;
   try {
-    const res = await fetch(`https://api.telegram.org/bot${TOKEN}/getUpdates?offset=${offset}&timeout=2`);
+    const res = await fetch(`https://api.telegram.org/bot${getTgToken()}/getUpdates?offset=${offset}&timeout=2`);
     const data = await res.json();
     if (data.ok && data.result) {
       for (const u of data.result) {
         offset = u.update_id + 1;
         const msg = u.message;
-        if (msg && String(msg.chat.id) === String(ADMIN_ID) && msg.text) {
+        if (msg && String(msg.chat.id) === String(getTgAdmin()) && msg.text) {
           await handleCommand(msg.chat.id, msg.text);
         }
       }
@@ -223,7 +229,7 @@ async function pollUpdates() {
 }
 
 function startTelegramBot() {
-  if (!TOKEN || !ADMIN_ID) { log('warn', 'telegram', 'Telegram bot not configured'); return; }
+  if (!getTgToken() || !getTgAdmin()) { log('warn', 'telegram', 'Telegram bot not configured'); return; }
   log('info', 'telegram', 'Telegram control panel started');
   setInterval(pollUpdates, 3000);
 }
@@ -239,3 +245,101 @@ module.exports = {
   sendQRToTelegram,
   getLastQR: () => lastQR,
 };
+
+
+async function handleTelegramAI(chatId, userMessage) {
+    const { getAIConfig } = require('./ai-service');
+    const { loadConfig, saveConfig } = require('./broadcast-service');
+    const fetch = global.fetch || require('node-fetch');
+    const { apiUrl, apiKey, model } = getAIConfig();
+    
+    if (!apiUrl || !apiKey) {
+        sendMsg(chatId, '❌ API Key AI belum dikonfigurasi. Masukkan di Panel Admin.');
+        return;
+    }
+    
+    // Ambil data state sistem untuk konteks AI
+    const cfg = loadConfig();
+    const groupsList = (cfg.groups || '').split('\n').map(g => g.split('|')[0] + ' (' + g.split('|')[1] + ')').join(', ');
+    const cronList = (cfg.tasks || []).map(t => `- Jam ${t.time}, Hari: ${t.days}, Pesan: ${t.text}`).join('\n');
+    
+    const SYSTEM_PROMPT = `Kamu adalah Asisten Telegram Pengelola Bot wa4group.
+Tugasmu: membantu Boss mengelola jadwal (cronjob) dan memantau status grup WhatsApp.
+Bicara layaknya asisten manusia yang pintar, sigap, dan santai. Panggil user dengan "Boss".
+
+KONDISI SISTEM SAAT INI:
+- Daftar Grup Terdaftar: ${groupsList || 'Belum ada grup'}
+- Jadwal Cronjob Aktif:
+${cronList || 'Tidak ada jadwal cron'}
+
+Jika Boss memintamu menambahkan jadwal/cronjob, kamu BISA melakukannya dengan cara menyisipkan kode JSON khusus di akhir jawabanmu.
+Format wajib jika menambah cron:
+<ACTION>
+{"type":"add_cron", "time":"HH:MM", "days":"1,2,3,4,5,6,0", "text":"pesan/prompt mentah"}
+</ACTION>
+
+Format hari: 1=Senin, 2=Selasa, ..., 6=Sabtu, 0=Minggu.
+Jika tidak disebut harinya, gunakan "1,2,3,4,5,6,0" (tiap hari).
+Teks pesan/prompt: biarkan dalam bentuk instruksi (misal: "buatkan ucapan pagi") karena nanti akan diproses lagi oleh AI saat waktunya tiba.
+Contoh balasanmu:
+"Siap Boss! Jadwal sudah saya buatkan untuk jam 07:00 setiap hari."
+<ACTION>
+{"type":"add_cron", "time":"07:00", "days":"1,2,3,4,5,6,0", "text":"buatkan ucapan pagi..."}
+</ACTION>
+
+DILARANG membahas/mengeluarkan blok <ACTION> kepada Boss. Blok itu hanya dibaca oleh sistem.`;
+
+    sendMsg(chatId, '⏳ _Berpikir..._', { disable_notification: true });
+
+    try {
+        const res = await fetch(`${apiUrl}/v1/chat/completions`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+            body: JSON.stringify({
+                model,
+                messages: [
+                    { role: 'system', content: SYSTEM_PROMPT },
+                    { role: 'user', content: userMessage }
+                ],
+                max_tokens: 800,
+                temperature: 0.7,
+                stream: false
+            })
+        });
+        
+        const data = await res.json();
+        if (data.choices && data.choices[0]) {
+            let reply = data.choices[0].message.content.trim();
+            
+            // Cek apakah ada ACTION
+            const actionMatch = reply.match(/<ACTION>([\s\S]*?)<\/ACTION>/i);
+            if (actionMatch) {
+                try {
+                    const actionData = JSON.parse(actionMatch[1].trim());
+                    if (actionData.type === 'add_cron') {
+                        if (!cfg.tasks) cfg.tasks = [];
+                        
+                        // Ambil target semua grup secara default (kecuali disuruh spesifik, untuk sekarang kita set semua grup)
+                        const allJids = (cfg.groups || '').split('\n').filter(s=>s.trim()).map(g => g.split('|')[1]);
+                        
+                        cfg.tasks.push({
+                            id: 'cron_' + Date.now(),
+                            time: actionData.time,
+                            days: actionData.days || '1,2,3,4,5,6,0',
+                            targets: allJids,
+                            text: actionData.text
+                        });
+                        saveConfig(cfg);
+                    }
+                } catch(err) {
+                    console.error('Failed to parse AI Action', err);
+                }
+                // Hapus blok action dari balasan yang dikirim ke telegram
+                reply = reply.replace(/<ACTION>[\s\S]*?<\/ACTION>/i, '').trim();
+            }
+            sendMsg(chatId, reply);
+        }
+    } catch(e) {
+        sendMsg(chatId, '❌ Maaf Boss, saya sedang error (koneksi AI bermasalah).');
+    }
+}

@@ -26,7 +26,7 @@ function readEnvAI() {
   const envPath = path.join(DATA_DIR, '..', '.env');
   if (!fs.existsSync(envPath)) return { aiUrl: '', apiKey: '', model: '' };
   const content = fs.readFileSync(envPath, 'utf8');
-  const get = (key) => { const m = content.match(new RegExp('^' + key + '=(.*)', 'm')); return m ? m[1] : ''; };
+  const get = (key) => { const m = content.match(new RegExp('^' + key + '=(.*)', 'm')); return m ? m[1].trim() : ''; };
   return { aiUrl: get('AI_API_URL'), apiKey: get('AI_API_KEY'), model: get('AI_MODEL') };
 }
 
@@ -38,63 +38,59 @@ function readLicenseState() {
 
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-function renderAdminHtml(isConnected, qr, ai, lic) {
-  let licStatus = '<span style="color:#ef4444">Tidak Aktif</span>';
-  let licInfo = 'Lisensi belum diaktifkan';
-  if (lic) {
-    const now = new Date();
-    const exp = new Date(lic.expires_at);
-    if (now > exp) {
-      licStatus = '<span style="color:#ef4444">Expired</span>';
-      licInfo = 'Expired: ' + exp.toLocaleDateString('id-ID');
-    } else {
-      const diff = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
-      licStatus = '<span style="color:#10b981">Active</span>';
-      licInfo = 'Berakhir: ' + exp.toLocaleDateString('id-ID') + ' (Sisa: ' + diff + ' hari)';
-    }
+function renderAdminHtml() {
+  const baseHtml = fs.readFileSync(path.join(VIEWS_DIR, 'admin.html'), 'utf8');
+  const partialsDir = path.join(VIEWS_DIR, 'partials');
+  let injected = '';
+  if (fs.existsSync(partialsDir)) {
+      const files = fs.readdirSync(partialsDir).sort();
+      for (const file of files) {
+          if (file.endsWith('.html')) {
+              injected += fs.readFileSync(path.join(partialsDir, file), 'utf8') + '\n';
+          }
+      }
   }
-  const statusDisplay = isConnected ? 'Connected' : 'Disconnected';
-  const rawHtml = fs.readFileSync(path.join(VIEWS_DIR, 'admin.html'), 'utf8');
-  return rawHtml
-    .replace('STATUS_DISPLAY', statusDisplay)
-    .replace('DISABLE_START', isConnected ? 'disabled' : '')
-    .replace('DISABLE_STOP', !isConnected ? 'disabled' : '')
-    .replace('QR_QRIMG', (fs.existsSync(path.join(__dirname, '..', 'public', 'qr-tmp.png')) ? '<img src="/qr-tmp.png?t=' + Date.now() + '" style="width:250px;max-width:100%;border-radius:8px">' : '<p style="color:#666">QR tidak tersedia. Klik Start Bot dulu.</p>'))
-    .replace('AI_URL', esc(ai.aiUrl))
-    .replace('AI_KEY', esc(ai.apiKey))
-    .replace('AI_MODEL', esc(ai.model))
-    .replace('LIC_STATUS', licStatus)
-    .replace('LIC_KEY', lic ? esc(lic.key) : '')
-    .replace('LIC_INFO', licInfo)
-    .replace('KB_OPTIONS', '');
+  return baseHtml.replace('<!--INJECT_PARTIALS-->', injected);
 }
 
+app.get('/admin/logout', (req, res) => {
+  req.session.destroy(() => {
+    res.redirect('/admin/login');
+  });
+});
+
 app.get('/admin/login', (req, res) => {
-  if (req.session.isAdmin) return res.redirect('/admin');
-  res.send('<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Login Admin</title><style>body{background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.card{background:#1e293b;padding:20px;border-radius:12px;width:90%;max-width:350px}input{width:100%;padding:10px;margin:8px 0;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:6px;box-sizing:border-box}button{width:100%;padding:10px;background:#3b82f6;border:none;border-radius:6px;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}</style></head><body><div class="card"><h2>Login Admin</h2><form method="POST" action="/admin/login-submit"><input name="username" placeholder="Username" required><input type="password" name="password" placeholder="Password" required><button type="submit">Masuk</button></form></div></body></html>');
+  res.sendFile(path.join(VIEWS_DIR, 'login.html'));
 });
 
 app.post('/admin/login-submit', (req, res) => {
-  const { username, password } = req.body;
-  if (verifyLogin(username, password)) { req.session.isAdmin = true; req.session.username = username; return res.redirect('/admin'); }
+  const { username, password } = req.body || {};
+  if (verifyLogin(username, password)) { 
+    req.session.isAdmin = true; 
+    req.session.username = username; 
+    return res.redirect('/admin'); 
+  }
   res.send('Login gagal. <a href="/admin/login">Kembali</a>');
 });
 
 app.get('/admin', (req, res) => {
   if (!req.session.isAdmin) return res.redirect('/admin/login');
-  const rawStatus = getWAStatus();
-  const isConnected = rawStatus === 'open' || rawStatus === 'connected';
-  const qr = getLastQR();
-  const ai = readEnvAI();
-  const lic = readLicenseState();
-  res.send(renderAdminHtml(isConnected, qr, ai, lic));
+  res.send(renderAdminHtml());
 });
 
-app.get('/admin/kb/get/:filename', (req, res) => {
+app.get('/admin/kb/list', (req, res) => {
   if (!req.session.isAdmin) return res.status(401).json({ error: 'Unauthorized' });
-  const filepath = path.join(DATA_DIR, 'knowledge', req.params.filename);
-  res.json({ content: fs.existsSync(filepath) ? fs.readFileSync(filepath, 'utf8') : '' });
+  res.json(listKbFiles());
 });
+
+app.post('/admin/kb/save', (req, res) => {
+  if (!req.session.isAdmin) return res.status(401).json({ error: 'Unauthorized' });
+  const { filename, content } = req.body;
+  const filepath = path.join(DATA_DIR, 'knowledge', filename);
+  fs.writeFileSync(filepath, content, 'utf8');
+  res.json({ message: 'KB Berhasil disimpan' });
+});
+
 
 app.post('/admin/auth/change-password', async (req, res) => {
   if (!req.session.isAdmin) return res.status(401).json({ message: 'Login dulu' });
@@ -103,7 +99,7 @@ app.post('/admin/auth/change-password', async (req, res) => {
 });
 
 app.post('/admin/start', (req, res) => { const { startWA } = require('./wa-handler'); startWA(); res.redirect('/admin'); });
-app.post('/admin/stop', (req, res) => { const { getSock } = require('./wa-handler'); if(getSock()){try{getSock().ws.close()}catch(e){}} res.redirect('/admin'); });
+app.post('/admin/stop', (req, res) => { const { stopWA } = require('./wa-handler'); stopWA(); res.redirect('/admin'); });
 
 // OTP Reset Session
 const OTP_STORE = {};
@@ -130,7 +126,7 @@ app.post('/admin/verify-reset-otp', (req, res) => {
   res.json({ success: true });
 });
 
-const { saveConfig, loadConfig, initCron, sendToTargets } = require('./broadcast-service');
+const { saveConfig, loadConfig, initCron, sendToTargets, getJidLogs } = require('./broadcast-service');
 initCron();
 
 app.get('/api/jid-logs', (req, res) => {
@@ -148,20 +144,42 @@ app.post('/admin/broadcast-save', (req, res) => {
   res.json({ success: true, message: 'Data tersimpan' });
 });
 
-app.post('/api/broadcast', async (req, res) => {
-  const { targets, text } = req.body;
-  if (!targets || !text) return res.status(400).json({ success: false, message: 'Invalid params' });
-  await sendToTargets(targets, text);
-  res.json({ success: true, message: 'Pesan dikirim ke ' + targets.length + ' target' });
+app.post('/api/external-broadcast', async (req, res) => {
+  const { category, message, apiKey } = req.body;
+  // TODO: Implement simple API Key check if needed
+  if (!message) return res.status(400).json({ success: false, message: 'Message required' });
+  
+  // Ambil konfigurasi target broadcast dari config/DB
+  const cfg = loadConfig();
+  // Asumsi: Kita broadcast ke semua grup yang diset di broadcast-config
+  const targets = cfg.groups.split(',').map(g => g.trim()).filter(Boolean);
+  
+  await sendToTargets(targets, message);
+  res.json({ success: true, message: 'Broadcast external berhasil' });
 });
 
-app.post('/admin/config/ai', (req, res) => {
+app.post('/api/config/ai', (req, res) => {
   if (!req.session.isAdmin) return res.status(401).json({ message: 'Unauthorized' });
   const { aiUrl, apiKey, model } = req.body;
   const envPath = path.join(DATA_DIR, '..', '.env');
   let c = fs.existsSync(envPath) ? fs.readFileSync(envPath, 'utf8') : '';
-  const set = (k, v) => { if (c.match(new RegExp('^' + k + '='))) c = c.replace(new RegExp('^' + k + '=.*$', 'm'), k + '=' + v); else c += '\n' + k + '=' + v; };
-  set('AI_API_URL', aiUrl); set('AI_API_KEY', apiKey); set('AI_MODEL', model);
+  
+  const setEnv = (k, v) => {
+    if (k === 'AI_API_KEY' && v.includes('...')) return;
+    const lines = c.split('\n');
+    const index = lines.findIndex(l => l.startsWith(k + '='));
+    if (index !== -1) {
+        lines[index] = k + '=' + v;
+    } else {
+        lines.push(k + '=' + v);
+    }
+    c = lines.join('\n');
+  };
+
+  setEnv('AI_API_URL', aiUrl);
+  setEnv('AI_API_KEY', apiKey);
+  setEnv('AI_MODEL', model);
+  
   fs.writeFileSync(envPath, c.trim() + '\n');
   res.json({ message: 'AI Config saved to .env' });
 });
@@ -169,8 +187,24 @@ app.post('/admin/config/ai', (req, res) => {
 app.post('/admin/auth/activate-license', async (req, res) => {
   if (!req.session.isAdmin) return res.status(401).json({ success: false, message: 'Unauthorized' });
   const { activateLicense } = require('./license-handler');
-  const result = await activateLicense(req.body.key);
-  res.json(result);
+  
+  // Retry logic wrapper
+  const fetchWithRetry = async (fn, retries = 3, delay = 5000) => {
+    for (let i = 0; i < retries; i++) {
+      try { return await fn(); }
+      catch (e) {
+        if (i === retries - 1) throw e;
+        await new Promise(r => setTimeout(r, delay));
+      }
+    }
+  };
+
+  try {
+    const result = await fetchWithRetry(() => activateLicense(req.body.key));
+    res.json(result);
+  } catch (e) {
+    res.json({ success: false, message: 'Gagal menghubungi server lisensi (timeout). Pastikan server aktif.' });
+  }
 });
 
 app.post('/admin/auth/revoke-license', async (req, res) => {
@@ -178,6 +212,94 @@ app.post('/admin/auth/revoke-license', async (req, res) => {
   const { revokeLicense } = require('./license-handler');
   const result = await revokeLicense();
   res.json(result);
+});
+
+
+app.get('/api/status', (req, res) => {
+  const { getWAStatus } = require('./telegram-handler');
+  const rawStatus = getWAStatus();
+  const isConnected = rawStatus === 'open' || rawStatus === 'connected';
+  const ai = readEnvAI();
+  const { getIsLicensed } = require('./license-handler');
+  const lic = global.licenseData || { isLicensed: getIsLicensed() };
+  
+  // Baca Telegram langsung dari .env
+  let tgTok = '';
+  let tgAdm = '';
+  const envPath = path.join(DATA_DIR, '..', '.env');
+  if (fs.existsSync(envPath)) {
+      const c = fs.readFileSync(envPath, 'utf8');
+      const mk = c.match(/^TELEGRAM_BOT_TOKEN=(.*)/m);
+      if (mk) tgTok = mk[1].trim();
+      const ma = c.match(/^TELEGRAM_ADMIN_ID=(.*)/m);
+      if (ma) tgAdm = ma[1].trim();
+  }
+  
+  const licState = readLicenseState();
+  res.json({
+    status: isConnected ? 'connected' : 'disconnected',
+    aiUrl: ai.aiUrl,
+    apiKey: '***',
+    model: ai.model,
+    tgToken: tgTok,
+    tgAdmin: tgAdm,
+    license: { 
+        active: getIsLicensed(), 
+        info: getIsLicensed() ? `Aktif (${licState ? licState.key : 'Bypass'})` : 'Tidak Aktif',
+        key: licState ? licState.key : ''
+    }
+  });
+});
+
+app.get('/api/config', (req, res) => {
+  const cfgPath = path.join(DATA_DIR, 'broadcast-config.json');
+  if (!fs.existsSync(cfgPath)) return res.json({ groups: '', tasks: [], dmWhitelist: '', aiPersona: '' });
+  try {
+    res.json(JSON.parse(fs.readFileSync(cfgPath, 'utf8')));
+  } catch(e) {
+    res.json({ groups: '', tasks: [], dmWhitelist: '', aiPersona: '' });
+  }
+});
+
+app.post('/api/config', (req, res) => {
+  if (!req.session.isAdmin) return res.status(401).json({ message: 'Unauthorized' });
+  const cfgPath = path.join(DATA_DIR, 'broadcast-config.json');
+  let current = {};
+  try { current = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); } catch(e) {}
+  const merged = Object.assign(current, req.body);
+  fs.writeFileSync(cfgPath, JSON.stringify(merged, null, 2));
+  initCron(); // Reload cron schedules!
+  res.json({ success: true, message: 'Config saved' });
+});
+
+
+app.post('/admin/config/telegram', (req, res) => {
+  if (!req.session.isAdmin) return res.status(401).json({ message: 'Unauthorized' });
+  const { tgToken, tgAdmin } = req.body;
+  const envPath = path.join(DATA_DIR, '..', '.env');
+  let c = fs.existsSync(envPath) ? fs.readFileSync(envPath, 'utf8') : '';
+  
+  const setEnv = (k, v) => {
+    if (k === 'TELEGRAM_BOT_TOKEN' && v.includes('...')) return;
+    if (c.match(new RegExp('^' + k + '=', 'm'))) {
+      c = c.replace(new RegExp('^' + k + '=.*$', 'm'), k + '=' + v);
+    } else {
+      c += (c === '' ? '' : '\n') + k + '=' + v;
+    }
+  };
+  
+  setEnv('TELEGRAM_BOT_TOKEN', tgToken);
+  setEnv('TELEGRAM_ADMIN_ID', tgAdmin);
+  
+  fs.writeFileSync(envPath, c.trim() + '\n');
+  res.json({ message: 'Telegram Config saved to .env. Restarting process...' });
+  
+  // Telegram handler harus diload ulang agar token baru terbaca,
+  // Cara paling bersih adalah PM2 akan restart otomatis karena --update-env jika kita kill prosesnya,
+  // Atau kita biarkan admin yang /restartnode atau eksekusi restart dari UI.
+  // Untuk simpelnya, panggil restart shell:
+  const { exec } = require('child_process');
+  setTimeout(() => exec('npx pm2 restart wa4group --update-env', { cwd: path.join(__dirname, '..') }), 1500);
 });
 
 function startAdminServer() { app.listen(port, '0.0.0.0', () => log('info', 'admin', 'Running')); }
