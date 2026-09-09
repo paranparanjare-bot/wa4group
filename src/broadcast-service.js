@@ -75,7 +75,18 @@ function initCron() {
     
     cfg.tasks.forEach((task, idx) => {
         let schedule = task.schedule;
-        if (!schedule && task.time) {
+        
+        // Handle time range (06:00-06:30)
+        if (!schedule && task.timeRange) {
+            const [start, end] = task.timeRange.split('-');
+            const [startHour, startMin] = start.split(':');
+            const [endHour, endMin] = end.split(':');
+            const days = task.days || '*';
+            
+            // Create schedule: run every minute during the time range
+            // Format: "* HH-HH * * days" (every minute from start hour to end hour)
+            schedule = `* ${parseInt(startHour)}-${parseInt(endHour)} * * ${days}`;
+        } else if (!schedule && task.time) {
             const [hour, min] = task.time.split(':');
             const days = task.days || '*';
             schedule = `${parseInt(min)} ${parseInt(hour)} * * ${days}`;
@@ -87,9 +98,37 @@ function initCron() {
         if (schedule && targets.length > 0 && rawMessage) {
             if (cron.validate(schedule)) {
                 log('info', 'cron', `Scheduling task [${task.id || idx}]: ${schedule}`);
+                
+                // For time range tasks, add probability-based execution
+                let isTimeRangeTask = task.timeRange ? true : false;
+                let timeRangeData = null;
+                if (isTimeRangeTask) {
+                    const [start, end] = task.timeRange.split('-');
+                    const [startHour, startMin] = start.split(':');
+                    const [endHour, endMin] = end.split(':');
+                    const startTotalMin = parseInt(startHour) * 60 + parseInt(startMin);
+                    const endTotalMin = parseInt(endHour) * 60 + parseInt(endMin);
+                    timeRangeData = { startMin: startTotalMin, endMin: endTotalMin, total: endTotalMin - startTotalMin + 1 };
+                }
+                
                 const job = cron.schedule(schedule, async () => {
-                    log('info', 'cron', `Running task [${task.id || idx}]`);
                     try {
+                        // For time range tasks, only execute with probability 1/total_minutes
+                        if (isTimeRangeTask && timeRangeData) {
+                            const now = new Date();
+                            const currentMin = now.getHours() * 60 + now.getMinutes();
+                            // Check if we're in the valid range
+                            if (currentMin < timeRangeData.startMin || currentMin > timeRangeData.endMin) {
+                                return; // Outside range
+                            }
+                            // Random execution within range
+                            const probability = 1 / timeRangeData.total;
+                            if (Math.random() > probability) {
+                                return; // Skip this minute
+                            }
+                        }
+                        
+                        log('info', 'cron', `Running task [${task.id || idx}]`);
                         let finalMessage = rawMessage;
 
                         // Cek apakah ini perintah berita:kategori:jumlah

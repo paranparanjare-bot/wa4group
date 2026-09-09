@@ -63,9 +63,10 @@ function renderCronList() {
     const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
     list.innerHTML = tasks.length ? tasks.map((t, idx) => {
         const days = (t.days || '').split(',').map(d => dayNames[parseInt(d)] || d).join(', ');
+        const timeDisplay = t.timeRange || t.time || '??:??';
         return `<div style="background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-                <div style="font-weight:bold; color:#10b981; font-size:13px;">⏰ ${t.time} <span style="color:#94a3b8; font-size:11px;">(${days})</span></div>
+                <div style="font-weight:bold; color:#10b981; font-size:13px;">⏰ ${timeDisplay} <span style="color:#94a3b8; font-size:11px;">(${days})</span></div>
                 <div style="font-size:12px; color:#e2e8f0;">"${t.text}"</div>
             </div>
             <div>
@@ -98,12 +99,13 @@ async function saveEditCron(idx) {
 }
 
 async function addCronjob() {
-    const time = document.getElementById('cronTime').value;
+    const timeStart = document.getElementById('cronTimeStart').value;
+    const timeEnd = document.getElementById('cronTimeEnd').value;
     const days = Array.from(document.querySelectorAll('#cronDays input:checked')).map(el => el.value).join(',');
     const targets = Array.from(document.querySelectorAll('input[name="cronGroups"]:checked')).map(el => el.value);
     const text = document.getElementById('cronText').value.trim();
     if(!text || targets.length===0) return alert('Lengkapi data!');
-    config.tasks.push({ id: 'cron_'+Date.now(), time, days, targets, text });
+    config.tasks.push({ id: 'cron_'+Date.now(), timeRange: `${timeStart}-${timeEnd}`, days, targets, text });
     await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(config) });
     location.reload();
 }

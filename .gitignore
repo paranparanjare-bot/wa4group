@@ -3,6 +3,7 @@ node_modules/
 data/license-state.json
 data/server-id
 data/sessions/
+data/jid-logs.json
 logs/
 *.log
 public/qr-tmp.png
