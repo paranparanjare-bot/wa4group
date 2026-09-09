@@ -49,7 +49,7 @@ Salin file contoh konfigurasi:
 Buka file `.env` menggunakan Notepad atau VS Code, lalu sesuaikan isinya:
 
 ```env
-ADMIN_PORT=3001
+ADMIN_PORT=3010
 ADMIN_SESSION_SECRET=gunakan-string-acak-yang-panjang
 AI_API_URL=
 AI_API_KEY=
@@ -110,7 +110,7 @@ Worker menerima `key` dan `server_id`, lalu dapat mengembalikan status, durasi, 
 
 | Masalah | Solusi |
 |---|---|
-| Port 3001 sudah dipakai | Ubah `ADMIN_PORT=3081` (atau port lain) di dalam file `.env`. |
+| Port 3010 sudah dipakai | Ubah `ADMIN_PORT=3011` (atau port lain) di dalam file `.env`. |
 | QR scan gagal / timeout | Hapus isi folder `data/sessions/`, *restart* bot, lalu scan ulang. |
 | Bot tidak merespons DM | Pastikan nomor pengirim tercantum di `dmWhitelist` pada konfigurasi admin. |
 | Bot tidak merespons grup | Sebut atau mention akun WhatsApp bot di dalam grup. |
