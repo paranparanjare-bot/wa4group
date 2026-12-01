@@ -1,4 +1,4 @@
-const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
+const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestWaWebVersion, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 const path = require('path');
 const { log, DATA_DIR } = require('./utils');
@@ -23,8 +23,25 @@ async function startWA() {
   log('info', 'wa-handler', 'Starting WhatsApp connection...');
   const { state, saveCreds } = await useMultiFileAuthState(SESSION_DIR);
 
+  // 1 Des 2026: versi WA Web bawaan Baileys bisa basi -> server menolak
+  // handshake 405 sebelum QR keluar. Ambil versi live tiap kali start.
+  let waVersion;
+  try {
+    const r = await fetchLatestWaWebVersion();
+    if (r && r.isLatest && r.version) waVersion = r.version;
+    else log('warn', 'wa-handler', 'fetchLatestWaWebVersion tidak latest', { isLatest: r && r.isLatest });
+  } catch (e) { log('warn', 'wa-handler', 'fetchLatestWaWebVersion gagal', { error: e.message }); }
+  if (!waVersion) {
+    try {
+      const r2 = await fetchLatestBaileysVersion();
+      if (r2 && r2.version) waVersion = r2.version;
+    } catch (e) { /* pakai versi bawaan Baileys */ }
+  }
+  if (waVersion) log('info', 'wa-handler', 'WA Web version', { version: waVersion.join('.') });
+
   sock = makeWASocket({
     auth: state,
+    version: waVersion,
     printQRInTerminal: false,
     logger: pino({ level: 'silent' }),
     browser: ['WA-STB-Bot', 'Chrome', '4.0'],

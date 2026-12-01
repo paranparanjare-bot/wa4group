@@ -302,7 +302,7 @@ app.get('/api/status', (req, res) => {
         info: getIsLicensed() ? 'Aktif' : 'Tidak Aktif',
       key: getIsLicensed() && licState ? (licState.key || '') : '',
       expiresAt: getIsLicensed() && licState ? (licState.expiresAt || null) : null,
-      remainingDays: getIsLicensed() && licState ? (licState.remainingDays ?? null) : null
+      remainingDays: getIsLicensed() && licState ? (licState.expiresAt ? Math.max(0, Math.ceil((new Date(licState.expiresAt).getTime() - Date.now()) / 86400000)) : (licState.remainingDays ?? null)) : null
     }
   });
 });
