@@ -5,6 +5,7 @@ async function fetchStatus() {
     try {
         const r = await fetch('/api/status', { cache: 'no-store' });
         const d = await r.json();
+        const MASKED = '••••••••';
         
         if(document.getElementById('statusDisplay')) document.getElementById('statusDisplay').innerText = d.status;
         if(document.getElementById('licStatus')) {
@@ -19,15 +20,15 @@ async function fetchStatus() {
         }
         const licenseInput = document.getElementById('licKeyInput');
         if (licenseInput && document.activeElement !== licenseInput && !licenseInput.dataset.edited) {
-            licenseInput.value = d.license && d.license.active === true ? (d.license.key || '') : '';
+            licenseInput.value = d.license && d.license.active === true && d.license.keySet ? MASKED : '';
         }
         // Hanya inisialisasi form sekali saja di awal (first load), jangan ditimpa tiap interval!
         if (!window.__formInitialLoaded) {
             if(document.getElementById('aiUrl')) document.getElementById('aiUrl').value = d.aiUrl || '';
-            if(document.getElementById('aiKey')) document.getElementById('aiKey').value = d.apiKey || '';
+            if(document.getElementById('aiKey')) document.getElementById('aiKey').value = d.configured && d.configured.aiKey ? MASKED : '';
             if(document.getElementById('aiModel')) document.getElementById('aiModel').value = d.model || '';
-            if(document.getElementById('tgToken')) document.getElementById('tgToken').value = d.tgToken || '';
-            if(document.getElementById('tgAdminId')) document.getElementById('tgAdminId').value = d.tgAdmin || '';
+            if(document.getElementById('tgToken')) document.getElementById('tgToken').value = d.configured && d.configured.tgToken ? MASKED : '';
+            if(document.getElementById('tgAdminId')) document.getElementById('tgAdminId').value = d.configured && d.configured.tgAdmin ? MASKED : '';
             window.__formInitialLoaded = true;
         }
         
@@ -107,7 +108,7 @@ if (licenseInput) licenseInput.addEventListener('input', () => { licenseInput.da
 
 async function activateLicense() {
     const key = document.getElementById('licKeyInput').value.trim();
-    if(!key) return alert('Masukkan kode lisensi');
+    if(!key || key === '••••••••') return alert('Masukkan kode lisensi');
     try {
         const r = await fetch('/admin/auth/activate-license', {
             method: 'POST',

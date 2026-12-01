@@ -215,8 +215,12 @@ app.post('/api/external-broadcast', async (req, res) => {
 app.post('/api/config/ai', (req, res) => {
   if (!req.session.isAdmin) return res.status(401).json({ message: 'Unauthorized' });
   const aiUrl = String(req.body?.aiUrl || '').trim();
-  const apiKey = String(req.body?.apiKey || '').trim();
+  let apiKey = String(req.body?.apiKey || '').trim();
   const model = String(req.body?.model || '').trim();
+  // 1 Des 2026: jangan timpa kunci lama dengan nilai kosong/mask (field panel hanya menampilkan mask).
+  const MASKED = '••••••••';
+  const existingKey = process.env.AI_API_KEY || readEnvAI().apiKey || '';
+  if (!apiKey || apiKey === MASKED) apiKey = existingKey;
   const envPath = path.join(DATA_DIR, '..', '.env');
   let c = fs.existsSync(envPath) ? fs.readFileSync(envPath, 'utf8') : '';
   
@@ -234,7 +238,7 @@ app.post('/api/config/ai', (req, res) => {
   process.env.AI_API_URL = aiUrl;
   process.env.AI_API_KEY = apiKey;
   process.env.AI_MODEL = model;
-  res.json({ success: true, message: 'AI Config saved to .env', config: { aiUrl, apiKey, model } });
+  res.json({ success: true, message: 'AI Config saved to .env', config: { aiUrl, apiKey: apiKey ? MASKED : '', model } });
 });
 
 app.post('/admin/auth/activate-license', async (req, res) => {
@@ -277,30 +281,31 @@ app.get('/api/status', (req, res) => {
   const { getIsLicensed } = require('./license-handler');
   const lic = global.licenseData || { isLicensed: getIsLicensed() };
   
-  // Baca Telegram langsung dari .env
-  let tgTok = '';
-  let tgAdm = '';
+  // 1 Des 2026: secret TIDAK BOLEH keluar lewat endpoint tanpa login.
+  // Frontend hanya diberi tahu apakah nilainya sudah terpasang (boolean).
+  let tgTokSet = false;
+  let tgAdmSet = false;
   const envPath = path.join(DATA_DIR, '..', '.env');
   if (fs.existsSync(envPath)) {
       const c = fs.readFileSync(envPath, 'utf8');
-      const mk = c.match(/^TELEGRAM_BOT_TOKEN=(.*)/m);
-      if (mk) tgTok = mk[1].trim();
-      const ma = c.match(/^TELEGRAM_ADMIN_ID=(.*)/m);
-      if (ma) tgAdm = ma[1].trim();
+      tgTokSet = /^TELEGRAM_BOT_TOKEN=\S+/m.test(c);
+      tgAdmSet = /^TELEGRAM_ADMIN_ID=\S+/m.test(c);
   }
   
   const licState = readLicenseState();
   res.json({
     status: isConnected ? 'connected' : (rawStatus === 'starting' ? 'starting' : 'disconnected'),
     aiUrl: ai.aiUrl,
-    apiKey: ai.apiKey,
     model: ai.model,
-    tgToken: tgTok,
-    tgAdmin: tgAdm,
+    configured: {
+      aiKey: !!ai.apiKey,
+      tgToken: tgTokSet,
+      tgAdmin: tgAdmSet
+    },
     license: { 
         active: getIsLicensed(), 
         info: getIsLicensed() ? 'Aktif' : 'Tidak Aktif',
-      key: getIsLicensed() && licState ? (licState.key || '') : '',
+      keySet: getIsLicensed() && licState ? !!licState.key : false,
       expiresAt: getIsLicensed() && licState ? (licState.expiresAt || null) : null,
       remainingDays: getIsLicensed() && licState ? (licState.expiresAt ? Math.max(0, Math.ceil((new Date(licState.expiresAt).getTime() - Date.now()) / 86400000)) : (licState.remainingDays ?? null)) : null
     }
@@ -335,8 +340,10 @@ app.post('/admin/config/telegram', (req, res) => {
   const envPath = path.join(DATA_DIR, '..', '.env');
   let c = fs.existsSync(envPath) ? fs.readFileSync(envPath, 'utf8') : '';
   
+  const MASKED = '••••••••';
   const setEnv = (k, v) => {
-    if (k === 'TELEGRAM_BOT_TOKEN' && v.includes('...')) return;
+    if (!v) return; // jangan timpa nilai lama dengan kosong
+    if (k === 'TELEGRAM_BOT_TOKEN' && (v.includes('...') || v === MASKED)) return;
     if (c.match(new RegExp('^' + k + '=', 'm'))) {
       c = c.replace(new RegExp('^' + k + '=.*$', 'm'), k + '=' + v);
     } else {
